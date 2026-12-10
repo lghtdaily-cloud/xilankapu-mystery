@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="白果花·断纬 —— 西兰卡普题材点击解谜。在祖母的织房里，补上断掉的那根纬。">
+<title>白果花 · 断纬｜西兰卡普点击解谜</title>
+<style>
+:root{
+  --ink:#12100D; --ink2:#1B1612; --ink3:#241D18;
+  --red:#A83A2C; --red2:#C8503C; --gold:#C2973E; --gold2:#E0C077;
+  --blue:#3A5F86; --paper:#F0E9DA; --paper2:#D8CDB9; --mute:#958A79;
+  --line:rgba(240,233,218,.14);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  overflow-x:hidden;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
+    radial-gradient(120% 80% at 50% 0%,#1A1511 0%,#0D0B09 72%);
+  color:var(--paper);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+#app{max-width:1240px;min-height:100vh;margin:0 auto;padding:20px 22px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+
+/* ---------- 顶部 ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mark{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:7px}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);letter-spacing:.02em;line-height:1.15}
+h1 em{font-style:normal;color:var(--mute);font-size:.58em;margin-left:9px;letter-spacing:.18em}
+.acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.stagelabel{font-size:10px;letter-spacing:.22em;color:var(--mute);margin-right:4px;white-space:nowrap}
+.acts button{
+  font:inherit;font-size:12px;letter-spacing:.06em;color:var(--paper2);
+  background:transparent;border:1px solid var(--line);padding:7px 13px;cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.acts button:hover{border-color:var(--gold);color:var(--gold2);background:rgba(194,151,62,.07)}
+
+.band{
+  height:9px;flex-shrink:0;
+  background:repeating-linear-gradient(90deg,
+    #7A2A22 0 7px,#231B14 7px 17px,#A87F32 17px 19px,#231B14 19px 33px,
+    #2A4459 33px 40px,#231B14 40px 52px);
+  opacity:.72;
+}
+
+/* ---------- 主区 ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start}
+#stage{
+  position:relative;border:1px solid var(--line);background:#0F0C0A;
+  aspect-ratio:880/520;min-height:300px;overflow:hidden;
+}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.scene.on{opacity:1;pointer-events:auto}
+.scene svg{display:block;width:100%;height:100%}
+#stage::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(118% 92% at 50% 26%,transparent 42%,rgba(0,0,0,.5) 100%);
+}
+
+.hot{cursor:pointer}
+.hot .hit{fill:transparent;stroke:transparent;stroke-width:1.4;vector-effect:non-scaling-stroke;transition:stroke .18s,fill .18s}
+.hot:hover .hit{stroke:rgba(224,192,119,.8);stroke-dasharray:5 4;fill:rgba(194,151,62,.09)}
+.hot:active .hit{fill:rgba(194,151,62,.16)}
+
+/* ---------- 对话框 ---------- */
+.dlg{
+  position:absolute;left:0;right:0;bottom:0;z-index:6;
+  padding:14px 20px 13px;
+  background:linear-gradient(180deg,rgba(10,8,6,0),rgba(10,8,6,.9) 26%,rgba(10,8,6,.97));
+  transform:translateY(14px);opacity:0;pointer-events:none;
+  transition:transform .3s ease,opacity .3s ease;
+}
+.dlg.show{transform:none;opacity:1;pointer-events:auto}
+.dlg p{
+  margin:0 0 10px;padding-left:12px;border-left:2px solid var(--red);
+  font-size:13.5px;line-height:1.9;color:var(--paper);max-width:64ch;
+  max-height:150px;overflow:auto;
+}
+.dlg p b{color:var(--gold2);font-weight:400}
+.dlg p i{font-style:normal;color:var(--mute)}
+.dlgfoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#dlgN{font-size:10.5px;color:var(--mute);letter-spacing:.12em}
+#dlgNext{
+  font:inherit;font-size:12px;letter-spacing:.1em;color:var(--ink);
+  background:var(--gold);border:1px solid var(--gold);padding:6px 16px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+#dlgNext:hover{background:var(--gold2);border-color:var(--gold2)}
+
+/* ---------- 弹层 ---------- */
+.modal{
+  position:absolute;inset:0;z-index:8;padding:18px;
+  background:rgba(8,7,6,.84);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.mbox{
+  width:100%;max-width:520px;max-height:100%;overflow:auto;
+  background:#1A1511;border:1px solid rgba(194,151,62,.42);padding:20px 22px 18px;
+}
+.mbox h3{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.04em}
+.mbox .sub{margin:0 0 14px;font-size:11px;letter-spacing:.16em;color:var(--gold)}
+.mbox p{font-size:13px;line-height:1.85;color:var(--paper2);margin:0 0 12px}
+.mclose{
+  font:inherit;font-size:11.5px;letter-spacing:.1em;color:var(--paper2);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+}
+.mclose:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* 密码锁 */
+.lock{display:flex;justify-content:center;gap:14px;margin:16px 0 18px}
+.lock .d{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lock .d button{
+  width:40px;height:26px;background:transparent;border:1px solid var(--line);
+  color:var(--paper2);cursor:pointer;font-size:11px;line-height:1;
+}
+.lock .d button:hover{border-color:var(--gold);color:var(--gold2)}
+.lock .d .v{
+  width:44px;height:52px;display:grid;place-items:center;
+  background:#0F0C0A;border:1px solid rgba(194,151,62,.35);
+  font-family:var(--serif);font-size:26px;color:var(--gold2);
+}
+
+/* 染缸面板 */
+.vatrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.vatrow .nm{font-size:13px;color:var(--paper)}
+.vatrow .ct{display:flex;align-items:center;gap:10px}
+.vatrow .ct button{
+  width:28px;height:28px;background:transparent;border:1px solid var(--line);color:var(--paper2);
+  cursor:pointer;font-size:14px;line-height:1;
+}
+.vatrow .ct button:hover{border-color:var(--gold);color:var(--gold2)}
+.vatrow .ct b{min-width:26px;text-align:center;font-family:var(--serif);font-size:17px;font-weight:400;color:var(--gold2)}
+.vatstate{font-size:12px;color:var(--mute);margin:12px 0}
+.vatstate.on{color:var(--gold2)}
+.dobtn{
+  width:100%;margin-top:6px;font:inherit;font-size:12.5px;letter-spacing:.12em;
+  color:var(--ink);background:var(--gold);border:1px solid var(--gold);padding:9px;cursor:pointer;
+}
+.dobtn:hover{background:var(--gold2)}
+
+/* 拼样 */
+.puzzle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0}
+.pz{
+  aspect-ratio:1;min-width:0;border:1px dashed rgba(240,233,218,.22);background:rgba(240,233,218,.03);
+  display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden;
+}
+.pz.right{border-style:solid;border-color:rgba(194,151,62,.55);background:rgba(194,151,62,.1)}
+.pz svg{width:78%;height:78%}
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.tray .pc{
+  width:auto;aspect-ratio:1;min-width:0;border:1px solid var(--line);background:rgba(240,233,218,.04);
+  display:grid;place-items:center;cursor:pointer;transition:.18s;overflow:hidden;
+}
+.tray .pc svg{width:76%;height:76%}
+.tray .pc:hover{border-color:var(--gold)}
+.tray .pc.sel{border-color:var(--gold2);background:rgba(194,151,62,.16)}
+
+/* 踏板 */
+.pedal{padding:15px 4px;background:#0F0C0A;border:1px solid rgba(194,151,62,.32);color:var(--paper);font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:.15s}
+.pedal:hover{border-color:var(--gold)}
+.pedal.done{border-color:var(--gold2);background:rgba(194,151,62,.18);color:var(--gold2)}
+
+/* 结局 */
+.ends{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ends button{
+  text-align:left;font:inherit;background:transparent;border:1px solid var(--line);
+  padding:12px 14px;cursor:pointer;color:var(--paper);transition:.18s;
+}
+.ends button:hover{border-color:var(--gold);background:rgba(194,151,62,.08)}
+.ends b{display:block;font-family:var(--serif);font-size:15px;font-weight:400;margin-bottom:4px}
+.ends span{font-size:11.5px;color:var(--mute);line-height:1.6}
+
+/* ---------- 侧栏 ---------- */
+#side{display:flex;flex-direction:column;gap:15px;padding-left:18px;border-left:1px solid var(--line);min-width:0}
+.sblock h2{margin:0 0 8px;font-size:9.5px;letter-spacing:.3em;color:var(--gold);font-weight:400}
+#goal{font-size:13px;line-height:1.75;color:var(--paper);margin:0}
+#notes{list-style:none;margin:0;padding:0;font-size:11.5px;line-height:1.7;color:var(--paper2);display:flex;flex-direction:column;gap:7px;max-height:206px;overflow:auto}
+#notes li{padding-left:11px;position:relative}
+#notes li::before{content:'';position:absolute;left:0;top:.62em;width:4px;height:4px;background:var(--red);border-radius:50%}
+#notes li.empty{color:var(--mute);padding-left:0}
+#notes li.empty::before{display:none}
+.exits{display:flex;flex-wrap:wrap;gap:6px}
+.exits button{
+  font:inherit;font-size:11.5px;color:var(--paper2);background:transparent;
+  border:1px solid var(--line);padding:6px 11px;cursor:pointer;transition:.18s;
+}
+.exits button:hover{border-color:var(--gold);color:var(--gold2)}
+.exits button.cur{opacity:.4;cursor:default}
+.tip{font-size:10.5px;color:var(--mute);line-height:1.8;margin:0;border-top:1px solid var(--line);padding-top:10px}
+
+/* ---------- 行囊 ---------- */
+.bottom{display:flex;align-items:flex-start;gap:14px;padding-top:10px}
+.invlabel{font-size:9.5px;letter-spacing:.28em;color:var(--mute);padding-top:6px;flex-shrink:0}
+.inv{display:flex;gap:8px;flex-wrap:wrap;min-height:78px;align-items:flex-start}
+.slot{
+  width:66px;height:78px;border:1px solid var(--line);background:rgba(240,233,218,.03);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;transition:.18s;padding:4px 3px;
+}
+.slot:hover{background:rgba(240,233,218,.07);border-color:rgba(224,192,119,.5)}
+.slot.sel{border-color:var(--gold2);background:rgba(194,151,62,.15);box-shadow:0 0 0 1px rgba(224,192,119,.35)}
+.slot svg{width:30px;height:30px;flex-shrink:0}
+.slot span{font-size:9px;color:var(--paper2);letter-spacing:.02em;text-align:center;line-height:1.25}
+.inv .hint{font-size:11px;color:var(--mute);padding-top:10px;line-height:1.7}
+
+/* ---------- toast ---------- */
+#toast{
+  position:absolute;left:50%;top:14px;z-index:9;transform:translate(-50%,-8px);
+  background:rgba(18,14,11,.95);border:1px solid rgba(194,151,62,.5);
+  color:var(--gold2);font-size:11.5px;letter-spacing:.06em;padding:7px 14px;
+  opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 开屏 ---------- */
+#intro{
+  position:fixed;inset:0;z-index:60;background:#0B0907;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:30px;text-align:center;transition:opacity .9s ease;
+}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .iband{width:min(280px,70%);height:9px;background:repeating-linear-gradient(90deg,var(--red) 0 7px,var(--gold) 7px 9px,#2A211A 9px 17px,var(--blue) 17px 19px,#2A211A 19px 27px);opacity:.85}
+#intro h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.4vw,42px);letter-spacing:.1em}
+#intro .isub{font-size:10px;letter-spacing:.34em;color:var(--gold);margin:0}
+#intro p{max-width:32ch;font-size:12.5px;line-height:2.1;color:var(--paper2);margin:0}
+#intro .igo{
+  margin-top:8px;font:inherit;font-size:12.5px;letter-spacing:.24em;color:var(--gold2);
+  background:transparent;border:1px solid rgba(194,151,62,.5);padding:11px 34px;cursor:pointer;
+  transition:.25s;
+}
+#intro .igo:hover{background:rgba(194,151,62,.12);border-color:var(--gold2)}
+#intro .icredit{font-size:9.5px;letter-spacing:.14em;color:#6B6154;margin-top:10px}
+
+@media (max-width:920px){
+  .modal{position:fixed;inset:0;z-index:80;padding:16px}
+  .mbox{max-height:90vh;width:100%;max-width:440px}
+  #app{padding:14px 14px 20px;justify-content:flex-start;min-height:0}
+  main{grid-template-columns:1fr}
+  #stage{aspect-ratio:16/10;min-height:0}
+  #side{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:14px}
+  #notes{max-height:150px}
+  .top{align-items:flex-start;gap:6px}
+  .acts{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+  .stagelabel{margin-right:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .slot{width:58px;height:70px}
+  .slot svg{width:26px;height:26px}
+  .dlg p{font-size:12.5px;max-height:120px}
+  .puzzle{gap:4px}
+  .tray{gap:4px}
+}
+@media (max-width:520px){
+  h1 em{display:none}
+  .acts button{padding:5px 8px;font-size:10.5px;letter-spacing:0}
+  .stagelabel{font-size:9.5px;letter-spacing:.16em}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div>
+      <div class="mark">西兰卡普 · 点击解谜</div>
+      <h1>白果花<em>断纬</em></h1>
+    </div>
+    <div class="acts">
+      <span class="stagelabel" id="stageLabel">一 · 寻线</span>
+      <button id="btnHint" type="button">提示</button>
+      <button id="btnReset" type="button">重来</button>
+    </div>
+  </header>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <main>
+    <section id="stage" aria-label="游戏画面">
+      <div id="scenes">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <radialGradient id="gWall" cx="70%" cy="26%" r="86%">
+    <stop offset="0" stop-color="#43342A"/><stop offset="52%" stop-color="#251D16"/><stop offset="100%" stop-color="#15100D"/>
+  </radialGradient>
+  <radialGradient id="gWall2" cx="50%" cy="18%" r="80%">
+    <stop offset="0" stop-color="#3C2E24"/><stop offset="58%" stop-color="#231B15"/><stop offset="100%" stop-color="#14100C"/>
+  </radialGradient>
+  <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EFC98A" stop-opacity=".38"/><stop offset="1" stop-color="#EFC98A" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4E3A2A"/><stop offset="100%" stop-color="#291F17"/>
+  </linearGradient>
+  <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2B2119"/><stop offset="100%" stop-color="#15100D"/>
+  </linearGradient>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C3A38"/><stop offset="55%" stop-color="#4A4536"/><stop offset="100%" stop-color="#6B5B3E"/>
+  </linearGradient>
+  <linearGradient id="gDye" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1E3550"/><stop offset="100%" stop-color="#0E1B2A"/>
+  </linearGradient>
+  <pattern id="pWarp" width="7" height="12" patternUnits="userSpaceOnUse">
+    <line x1="3.5" y1="0" x2="3.5" y2="12" stroke="#DACDB4" stroke-width="1"/>
+  </pattern>
+  <pattern id="pDbl" width="26" height="26" patternUnits="userSpaceOnUse">
+    <rect width="26" height="26" fill="#7C2B22"/>
+    <path d="M13 3 L23 13 L13 23 L3 13Z" fill="none" stroke="#C2973E" stroke-width="1.6"/>
+    <path d="M13 8 L18 13 L13 18 L8 13Z" fill="none" stroke="#E8DCC6" stroke-width=".9" opacity=".8"/>
+  </pattern>
+  <pattern id="pBasket" width="9" height="9" patternUnits="userSpaceOnUse">
+    <path d="M0 9 L9 0" stroke="#6B5236" stroke-width="1.3"/>
+    <path d="M0 0 L9 9" stroke="#4A3826" stroke-width="1.1" opacity=".75"/>
+  </pattern>
+  <pattern id="pBoard" width="34" height="34" patternUnits="userSpaceOnUse">
+    <path d="M0 0 V34" stroke="#0E0A08" stroke-width="1" opacity=".5"/>
+    <path d="M0 34 H34" stroke="#3A2C21" stroke-width=".6" opacity=".25"/>
+  </pattern>
+</defs>
+</svg>
+
+<!-- ========== 场景一：织房 ========== -->
+<div class="scene on" id="sc-weave">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="wGlow" cx="76%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#5C4327"/><stop offset="42%" stop-color="#221912"/><stop offset="100%" stop-color="#0B0806"/>
+    </radialGradient>
+    <linearGradient id="wBeam" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#F0CE92" stop-opacity=".5"/><stop offset="1" stop-color="#F0CE92" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="wWarp" width="5" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+      <line x1="2.5" y1="0" x2="2.5" y2="9" stroke="#A08C68" stroke-width=".9" opacity=".3"/>
+    </pattern>
+    <pattern id="wCloth" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#43150F"/>
+      <path d="M5 1 L9 5 L5 9 L1 5Z" fill="none" stroke="#6E5430" stroke-width=".6" opacity=".55"/>
+    </pattern>
+    <pattern id="wGrain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#000" opacity=".28"/>
+      <circle cx="4.5" cy="4" r=".45" fill="#000" opacity=".22"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="520" fill="#0B0806"/>
+  <rect width="880" height="404" fill="url(#wGlow)"/>
+  <rect width="880" height="404" fill="url(#wGrain)"/>
+
+  <g stroke="#080605" stroke-width="1.3" opacity=".32">
+    <line x1="104" y1="0" x2="104" y2="404"/>
+    <line x1="228" y1="0" x2="228" y2="404"/>
+    <line x1="352" y1="0" x2="352" y2="404"/>
+    <line x1="470" y1="0" x2="470" y2="404"/>
+    <line x1="596" y1="0" x2="596" y2="404"/>
+    <line x1="722" y1="0" x2="722" y2="404"/>
+    <line x1="838" y1="0" x2="838" y2="404"/>
+  </g>
+
+  <rect y="404" width="880" height="116" fill="#191209"/>
+  <line x1="0" y1="404" x2="880" y2="404" stroke="#4A3624" stroke-width="1.5" opacity=".75"/>
+  <g stroke="#080605" stroke-width="1.1" opacity=".6">
+    <line x1="0" y1="438" x2="880" y2="434"/>
+    <line x1="0" y1="474" x2="880" y2="468"/>
+    <line x1="0" y1="510" x2="880" y2="502"/>
+  </g>
+
+  <g class="hot" data-hot="doorHall">
+    <rect x="38" y="142" width="102" height="262" fill="#070504"/>
+    <rect x="44" y="150" width="88" height="250" fill="#14100A"/>
+    <rect x="44" y="150" width="88" height="56" fill="#221810" opacity=".65"/>
+    <rect x="60" y="176" width="56" height="2" fill="#3E2C1C" opacity=".5"/>
+    <rect x="38" y="142" width="102" height="262" fill="none" stroke="#2A1D14" stroke-width="5"/>
+    <rect x="36" y="140" width="106" height="2" fill="#6B4E2C" opacity=".5"/>
+    <rect x="132" y="152" width="3" height="240" fill="#C79A3C" opacity=".34"/>
+    <rect class="hit" x="30" y="134" width="118" height="276"/>
+  </g>
+
+  <g>
+    <rect x="698" y="56" width="124" height="112" fill="#E6CD9A"/>
+    <rect x="698" y="56" width="124" height="46" fill="#F2E0B8" opacity=".7"/>
+    <g stroke="#1A120B" stroke-width="3.2">
+      <line x1="760" y1="56" x2="760" y2="168"/>
+      <line x1="698" y1="112" x2="822" y2="112"/>
+    </g>
+    <rect x="694" y="52" width="132" height="120" fill="none" stroke="#241811" stroke-width="7"/>
+    <rect x="694" y="52" width="132" height="120" fill="none" stroke="#7A5A38" stroke-width="1.2" opacity=".6"/>
+  </g>
+
+  <g class="hot" data-hot="tapestry">
+    <line x1="582" y1="32" x2="582" y2="70" stroke="#5A3E22" stroke-width="1.4"/>
+    <line x1="658" y1="32" x2="658" y2="70" stroke="#5A3E22" stroke-width="1.4"/>
+    <rect x="556" y="66" width="128" height="208" fill="#080605"/>
+    <rect x="562" y="72" width="116" height="196" fill="url(#wCloth)"/>
+    <rect x="562" y="72" width="116" height="196" fill="url(#wWarp)" opacity=".16"/>
+    <rect x="562" y="72" width="116" height="196" fill="none" stroke="#B98A34" stroke-width="1.3" opacity=".62"/>
+    <g fill="none" stroke="#A88444" stroke-width="1.4" opacity=".8">
+      <path d="M572 84 h9 v9 h-6 v-6"/>
+      <path d="M668 84 v9 M661 88.5 h14 M661 84 h5 v5"/>
+      <path d="M572 258 l9 -8 v8 z"/>
+    </g>
+    <g fill="#D8AE5C" opacity=".9">
+      <circle cx="572" cy="79" r="1.2"/><circle cx="577" cy="79" r="1.2"/>
+      <circle cx="658" cy="79" r="1.2"/><circle cx="663" cy="79" r="1.2"/><circle cx="668" cy="79" r="1.2"/><circle cx="673" cy="79" r="1.2"/>
+      <circle cx="572" cy="265" r="1.2"/>
+      <circle cx="658" cy="265" r="1.2"/><circle cx="663" cy="265" r="1.2"/><circle cx="668" cy="265" r="1.2"/>
+    </g>
+    <text x="620" y="284" font-size="8" fill="#C79A3C" text-anchor="middle" letter-spacing="4" font-family="Segoe UI,Arial,sans-serif" opacity=".9">3-1-4</text>
+    <rect class="hit" x="550" y="60" width="140" height="222"/>
+  </g>
+
+  <g class="hot" data-hot="loom">
+    <ellipse cx="404" cy="414" rx="196" ry="17" fill="#000" opacity=".55"/>
+    <path d="M468 254 L481 254 L489 406 L474 406 Z" fill="#241811"/>
+    <path d="M578 262 L591 262 L597 406 L582 406 Z" fill="#241811"/>
+    <path d="M468 254 L481 254 L482 258 L469 258 Z" fill="#8A6A44" opacity=".55"/>
+    <path d="M578 262 L591 262 L592 266 L579 266 Z" fill="#8A6A44" opacity=".55"/>
+    <rect x="462" y="248" width="134" height="12" rx="2" fill="#33241A"/>
+    <rect x="462" y="248" width="134" height="3" rx="1" fill="#9C7A4E" opacity=".5"/>
+    <polygon points="238,342 382,350 592,272 470,262" fill="#191108"/>
+    <polygon points="238,342 382,350 592,272 470,262" fill="url(#wWarp)" opacity=".78"/>
+    <polygon points="238,342 382,350 592,272 470,262" fill="none" stroke="#7A5A38" stroke-width="1" opacity=".45"/>
+    <path d="M392 346 L502 306" stroke="#0A0705" stroke-width="6" stroke-linecap="round" opacity=".92"/>
+    <g stroke="#D9C9A8" stroke-width=".7" opacity=".45"><path d="M400 343 q5 -4 1 -10"/><path d="M448 322 q6 3 2 9"/><path d="M478 312 q5 -3 1 -8"/></g>
+    <path d="M406 340 q16 -7 11 -22" stroke="#A83A2F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M470 312 q12 5 26 -3" stroke="#A83A2F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M424 336 q-8 8 -2 18" stroke="#A83A2F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+    <line x1="300" y1="332" x2="418" y2="304" stroke="#7A5A38" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="316" y1="346" x2="434" y2="318" stroke="#6B4E2C" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="232" y="336" width="158" height="14" rx="7" fill="#3A2A1C"/>
+    <rect x="232" y="336" width="158" height="4" rx="2" fill="#9C7A4E" opacity=".45"/>
+    <path d="M244 350 L234 408 L249 408 L259 352 Z" fill="#221710"/>
+    <path d="M372 358 L364 408 L379 408 L385 360 Z" fill="#221710"/>
+    <rect x="286" y="404" width="64" height="8" rx="3" fill="#33241A"/>
+    <rect x="362" y="406" width="64" height="8" rx="3" fill="#33241A"/>
+    <rect class="hit" x="226" y="242" width="378" height="176"/>
+  </g>
+
+  <g class="hot" data-hot="basket">
+    <ellipse cx="540" cy="440" rx="42" ry="9" fill="#000" opacity=".5"/>
+    <path d="M504 402 h72 l-8 36 h-56 z" fill="#2A1D14"/>
+    <path d="M504 402 h72 l-8 36 h-56 z" fill="none" stroke="#5A3E22" stroke-width=".8" opacity=".55"/>
+    <g stroke="#4A3624" stroke-width="1" opacity=".7">
+      <path d="M508 414 l60 0"/><path d="M510 426 l56 0"/>
+    </g>
+    <ellipse cx="540" cy="402" rx="36" ry="8" fill="#33241A"/>
+    <ellipse cx="540" cy="402" rx="36" ry="8" fill="none" stroke="#6B4E2C" stroke-width="1.2"/>
+    <circle cx="526" cy="400" r="6" fill="#8E2F25"/>
+    <circle cx="540" cy="398" r="6" fill="#2A4459"/>
+    <circle cx="554" cy="401" r="6" fill="#B98A34"/>
+    <rect class="hit" x="496" y="390" width="90" height="58"/>
+  </g>
+
+  <g class="hot" data-hot="ladder">
+    <line x1="716" y1="404" x2="726" y2="212" stroke="#241811" stroke-width="9" stroke-linecap="round"/>
+    <line x1="758" y1="404" x2="764" y2="212" stroke="#241811" stroke-width="9" stroke-linecap="round"/>
+    <line x1="712" y1="404" x2="722" y2="212" stroke="#8A6A44" stroke-width="1.2" opacity=".55"/>
+    <g stroke="#3E2C1C" stroke-width="4.5" stroke-linecap="round">
+      <line x1="722" y1="376" x2="760" y2="376"/>
+      <line x1="722" y1="346" x2="761" y2="346"/>
+      <line x1="723" y1="316" x2="761" y2="316"/>
+      <line x1="723" y1="286" x2="762" y2="286"/>
+      <line x1="724" y1="256" x2="762" y2="256"/>
+      <line x1="725" y1="226" x2="763" y2="226"/>
+    </g>
+    <rect class="hit" x="706" y="206" width="66" height="206"/>
+  </g>
+
+  <g class="hot" data-hot="roll">
+    <ellipse cx="804" cy="406" rx="50" ry="8" fill="#000" opacity=".45"/>
+    <rect x="762" y="356" width="86" height="46" rx="10" fill="#2A1D14"/>
+    <rect x="762" y="356" width="86" height="11" rx="5" fill="#3E2C1C"/>
+    <rect x="774" y="370" width="62" height="24" fill="url(#wCloth)" opacity=".62"/>
+    <rect x="762" y="356" width="86" height="46" rx="10" fill="none" stroke="#5A3E22" stroke-width=".9" opacity=".6"/>
+    <rect class="hit" x="754" y="348" width="102" height="62"/>
+  </g>
+
+  <g pointer-events="none" opacity=".95">
+    <ellipse cx="118" cy="472" rx="48" ry="10" fill="#000" opacity=".45"/>
+    <path d="M94 442 h50 l-7 30 h-36 z" fill="#221710"/>
+    <path d="M94 442 h50 l-2 8 h-46 z" fill="#3E2C1C"/>
+    <path d="M150 462 q24 8 36 -2" stroke="#8E2F25" stroke-width="1.8" fill="none" opacity=".8"/>
+    <path d="M154 470 q18 10 30 4" stroke="#B98A34" stroke-width="1.5" fill="none" opacity=".7"/>
+    <path d="M700 476 q30 -6 62 2" stroke="#241811" stroke-width="3" fill="none" opacity=".8"/>
+  </g>
+
+  <polygon points="698,168 822,168 664,478 268,478" fill="url(#wBeam)" opacity=".26" style="mix-blend-mode:screen" pointer-events="none"/>
+  <polygon points="698,168 822,168 780,478 486,478" fill="url(#wBeam)" opacity=".2" style="mix-blend-mode:screen" pointer-events="none"/>
+</svg>
+</div>
+
+<!-- ========== 场景二：堂屋 ========== -->
+<div class="scene" id="sc-hall">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="hGlow" cx="50%" cy="26%" r="64%">
+      <stop offset="0" stop-color="#6A4A28"/><stop offset="50%" stop-color="#241A13"/><stop offset="100%" stop-color="#0C0907"/>
+    </radialGradient>
+    <pattern id="hCloth" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#43150F"/>
+      <path d="M5 1 L9 5 L5 9 L1 5Z" fill="none" stroke="#6E5430" stroke-width=".6" opacity=".5"/>
+    </pattern>
+    <pattern id="hBoard" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M0 0 V17" stroke="#0A0705" stroke-width="1" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="880" height="520" fill="#0B0806"/>
+  <rect width="880" height="404" fill="url(#hGlow)"/>
+  <rect width="880" height="404" fill="url(#hBoard)" opacity=".45"/>
+
+  <rect y="404" width="880" height="116" fill="#191209"/>
+  <line x1="0" y1="404" x2="880" y2="404" stroke="#4A3624" stroke-width="1.5" opacity=".7"/>
+  <g stroke="#080605" stroke-width="1.1" opacity=".55">
+    <line x1="0" y1="440" x2="880" y2="436"/>
+    <line x1="0" y1="478" x2="880" y2="472"/>
+  </g>
+
+  <line x1="430" y1="0" x2="430" y2="50" stroke="#33241A" stroke-width="2"/>
+  <path d="M416 50 h28 l-5 14 h-18 z" fill="#3E2C1C"/>
+  <ellipse cx="430" cy="66" rx="7" ry="4" fill="#F2D79E" opacity=".92"/>
+  <ellipse cx="430" cy="180" rx="210" ry="170" fill="#C79A3C" opacity=".055"/>
+
+  <g class="hot" data-hot="doorWeave">
+    <rect x="18" y="140" width="62" height="264" fill="#070504"/>
+    <rect x="24" y="146" width="50" height="252" fill="#1C130D"/>
+    <rect x="24" y="146" width="50" height="252" fill="none" stroke="#3E2C1C" stroke-width="2"/>
+    <circle cx="66" cy="278" r="2.4" fill="#B98A34"/>
+    <rect class="hit" x="12" y="134" width="74" height="276"/>
+  </g>
+
+  <g class="hot" data-hot="photo">
+    <rect x="94" y="116" width="116" height="124" fill="#1C130D"/>
+    <rect x="102" y="124" width="100" height="108" fill="#9C927C"/>
+    <rect x="102" y="124" width="100" height="108" fill="#6E6656" opacity=".35"/>
+    <circle cx="136" cy="162" r="10" fill="#3A342A"/>
+    <path d="M120 206 q16 -30 32 0 z" fill="#3A342A"/>
+    <circle cx="172" cy="164" r="9" fill="#3A342A"/>
+    <path d="M157 206 q15 -26 30 0 z" fill="#3A342A"/>
+    <rect x="94" y="116" width="116" height="124" fill="none" stroke="#3E2C1C" stroke-width="3"/>
+    <rect class="hit" x="86" y="108" width="132" height="140"/>
+  </g>
+
+  <g class="hot" data-hot="shrine">
+    <rect x="296" y="74" width="276" height="234" fill="#0E0A07"/>
+    <rect x="304" y="82" width="260" height="218" fill="#1C130D"/>
+    <ellipse cx="434" cy="200" rx="118" ry="96" fill="#C79A3C" opacity=".07"/>
+    <g stroke="#3A2A1C" stroke-width="1.1" opacity=".75">
+      <line x1="304" y1="152" x2="564" y2="152"/>
+      <line x1="304" y1="232" x2="564" y2="232"/>
+    </g>
+    <g fill="#2A1D14" stroke="#1A120B" stroke-width="1">
+      <rect x="368" y="116" width="36" height="108"/>
+      <rect x="414" y="126" width="36" height="98"/>
+      <rect x="460" y="116" width="36" height="108"/>
+    </g>
+    <g stroke="#C79A3C" stroke-width="1" opacity=".45">
+      <line x1="382" y1="132" x2="382" y2="196"/><line x1="390" y1="132" x2="390" y2="188"/>
+      <line x1="428" y1="142" x2="428" y2="202"/><line x1="436" y1="142" x2="436" y2="194"/>
+      <line x1="474" y1="132" x2="474" y2="196"/><line x1="482" y1="132" x2="482" y2="188"/>
+    </g>
+    <rect x="296" y="74" width="276" height="234" fill="none" stroke="#3E2C1C" stroke-width="3"/>
+    <rect class="hit" x="288" y="68" width="292" height="244"/>
+  </g>
+
+  <rect x="278" y="300" width="324" height="12" fill="#33241A"/>
+  <rect x="278" y="300" width="324" height="3" fill="#9C7A4E" opacity=".45"/>
+  <rect x="296" y="312" width="288" height="54" fill="#241811"/>
+  <rect x="300" y="316" width="280" height="46" fill="url(#hCloth)" opacity=".5"/>
+  <rect x="304" y="366" width="12" height="34" fill="#221710"/>
+  <rect x="564" y="366" width="12" height="34" fill="#221710"/>
+
+  <g class="hot" data-hot="box">
+    <ellipse cx="337" cy="304" rx="42" ry="4" fill="#000" opacity=".5"/>
+    <rect x="298" y="264" width="78" height="38" rx="2" fill="#3E2C1C"/>
+    <rect x="298" y="264" width="78" height="10" rx="2" fill="#4E3A26"/>
+    <rect x="298" y="264" width="78" height="38" rx="2" fill="none" stroke="#1A120B" stroke-width="1.4"/>
+    <rect x="326" y="282" width="22" height="15" rx="1" fill="#B98A34"/>
+    <circle cx="337" cy="289" r="2.4" fill="#1A120B"/>
+    <rect class="hit" x="300" y="264" width="72" height="46"/>
+  </g>
+
+  <g class="hot" data-hot="censer">
+    <path d="M424 276 h52 l-7 22 h-38 z" fill="#3E2C1C"/>
+    <rect x="420" y="272" width="60" height="7" rx="2" fill="#4E3A26"/>
+    <g stroke="#8E2F25" stroke-width="1.6">
+      <line x1="436" y1="270" x2="436" y2="250"/>
+      <line x1="450" y1="270" x2="450" y2="244"/>
+      <line x1="464" y1="270" x2="464" y2="250"/>
+    </g>
+    <g fill="#F2D79E">
+      <circle cx="436" cy="249" r="1.6"/><circle cx="450" cy="243" r="1.6"/><circle cx="464" cy="249" r="1.6"/>
+    </g>
+    <path d="M424 258 q-10 -18 0 -30 q8 -10 2 -22" stroke="#D8CDB9" stroke-width=".8" fill="none" opacity=".22"/>
+    <path d="M478 260 q10 -20 0 -32" stroke="#D8CDB9" stroke-width=".8" fill="none" opacity=".18"/>
+    <rect class="hit" x="412" y="238" width="76" height="64"/>
+  </g>
+
+  <g class="hot" data-hot="cabinet">
+    <rect x="648" y="188" width="192" height="216" fill="#2A1D14"/>
+    <rect x="656" y="196" width="84" height="200" fill="#241811"/>
+    <rect x="752" y="196" width="84" height="200" fill="#241811"/>
+    <line x1="744" y1="188" x2="744" y2="404" stroke="#120C08" stroke-width="3"/>
+    <circle cx="730" cy="298" r="4" fill="none" stroke="#B98A34" stroke-width="1.6"/>
+    <circle cx="758" cy="298" r="4" fill="none" stroke="#B98A34" stroke-width="1.6"/>
+    <rect x="648" y="188" width="192" height="216" fill="none" stroke="#3E2C1C" stroke-width="2"/>
+    <rect x="640" y="180" width="208" height="12" fill="#4E3A26"/>
+    <rect class="hit" x="640" y="174" width="208" height="238"/>
+  </g>
+</svg>
+</div>
+
+<!-- ========== 场景三：后院 ========== -->
+<div class="scene" id="sc-yard">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2321"/><stop offset="58%" stop-color="#2C2820"/><stop offset="100%" stop-color="#463624"/>
+    </linearGradient>
+    <radialGradient id="yGlow" cx="16%" cy="40%" r="72%">
+      <stop offset="0" stop-color="#8A6030" stop-opacity=".42"/><stop offset="100%" stop-color="#8A6030" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="880" height="520" fill="url(#ySky)"/>
+  <path d="M0 222 q60 -54 120 -18 q54 32 108 -14 q58 -46 116 2 q50 40 104 4 q60 -40 118 8 q56 44 110 2 q50 -38 104 6 L880 262 L0 262 Z" fill="#151D1B" opacity=".92"/>
+  <path d="M0 250 q80 -34 150 -6 q70 28 140 -8 q72 -36 146 4 q70 36 144 0 q68 -34 140 4 q58 28 160 6 L880 302 L0 302 Z" fill="#0D1412"/>
+  <rect width="880" height="520" fill="url(#yGlow)"/>
+
+  <rect y="256" width="880" height="86" fill="#2A2218"/>
+  <rect y="256" width="880" height="86" fill="url(#hBoard)" opacity=".35"/>
+  <g stroke="#1A140D" stroke-width="1" opacity=".5">
+    <line x1="0" y1="284" x2="880" y2="282"/>
+    <line x1="0" y1="314" x2="880" y2="312"/>
+  </g>
+  <rect y="248" width="880" height="12" fill="#3E3222"/>
+  <rect y="248" width="880" height="3" fill="#5A4A30" opacity=".5"/>
+  <rect y="342" width="880" height="178" fill="#1E1710"/>
+  <line x1="0" y1="342" x2="880" y2="342" stroke="#4A3624" stroke-width="1.4" opacity=".55"/>
+  <g stroke="#100B07" stroke-width="1" opacity=".5">
+    <line x1="0" y1="386" x2="880" y2="382"/>
+    <line x1="0" y1="432" x2="880" y2="426"/>
+    <line x1="0" y1="482" x2="880" y2="474"/>
+  </g>
+
+  <g class="hot" data-hot="rack">
+    <rect x="572" y="116" width="9" height="240" fill="#33241A"/>
+    <rect x="826" y="116" width="9" height="240" fill="#33241A"/>
+    <rect x="562" y="128" width="284" height="8" rx="3" fill="#4E3A26"/>
+    <rect x="562" y="128" width="284" height="2" rx="1" fill="#8A6A44" opacity=".5"/>
+    <g opacity=".72" fill="none" stroke-linecap="round">
+      <path d="M622 136 q5 56 -3 104" stroke="#6E2A22" stroke-width="9"/>
+      <path d="M702 136 q-5 54 5 102" stroke="#7A5A2A" stroke-width="9"/>
+      <path d="M782 136 q6 52 -3 100" stroke="#2A3E50" stroke-width="9"/>
+      <path d="M628 138 q4 54 -2 100" stroke="#3A1610" stroke-width="2" opacity=".6"/>
+      <path d="M708 138 q-4 52 4 98" stroke="#3E2E12" stroke-width="2" opacity=".6"/>
+      <path d="M788 138 q5 50 -2 96" stroke="#16232E" stroke-width="2" opacity=".6"/>
+    </g>
+    <rect class="hit" x="556" y="110" width="296" height="256"/>
+  </g>
+
+  <g class="hot" data-hot="well">
+    <ellipse cx="160" cy="442" rx="82" ry="14" fill="#000" opacity=".5"/>
+    <path d="M98 338 h124 v78 q0 18 -62 18 q-62 0 -62 -18 z" fill="#28241C"/>
+    <path d="M98 338 h124 v9 h-124 z" fill="#3A342C"/>
+    <ellipse cx="160" cy="338" rx="62" ry="16" fill="#221E18"/>
+    <ellipse cx="160" cy="340" rx="46" ry="10" fill="#07080A"/>
+    <g stroke="#2A251E" stroke-width="1.3" opacity=".75">
+      <line x1="98" y1="366" x2="222" y2="366"/>
+      <line x1="102" y1="394" x2="218" y2="394"/>
+    </g>
+    <rect x="112" y="264" width="7" height="74" fill="#33241A"/>
+    <rect x="202" y="264" width="7" height="74" fill="#33241A"/>
+    <rect x="106" y="256" width="110" height="8" rx="3" fill="#4E3A26"/>
+    <line x1="160" y1="264" x2="160" y2="306" stroke="#8C8069" stroke-width="1.2"/>
+    <rect class="hit" x="92" y="250" width="140" height="192"/>
+  </g>
+
+  <g class="hot" data-hot="bucketSpot">
+    <ellipse cx="276" cy="446" rx="27" ry="6" fill="#000" opacity=".45"/>
+    <path d="M252 404 h48 l-5 38 h-38 z" fill="#33241A"/>
+    <path d="M252 404 h48 l-1.5 10 h-45 z" fill="#4E3A26"/>
+    <g stroke="#8C8069" stroke-width="1.4" opacity=".55" fill="none">
+      <path d="M251 416 q25 5 50 0"/>
+      <path d="M253 434 q23 4 46 0"/>
+    </g>
+    <rect class="hit" x="244" y="396" width="64" height="58"/>
+  </g>
+
+  <g class="hot" data-hot="vat">
+    <ellipse cx="414" cy="438" rx="94" ry="15" fill="#000" opacity=".5"/>
+    <path d="M332 280 q82 -20 166 0 q16 78 -16 134 q-66 18 -134 0 q-32 -56 -16 -134 z" fill="#38281A"/>
+    <path d="M332 280 q82 -20 166 0 q16 78 -16 134 q-66 18 -134 0 q-32 -56 -16 -134 z" fill="none" stroke="#5A3E22" stroke-width="1" opacity=".45"/>
+    <ellipse cx="415" cy="282" rx="84" ry="21" fill="#241811"/>
+    <ellipse cx="415" cy="284" rx="68" ry="15" fill="#0E1720"/>
+    <ellipse cx="398" cy="281" rx="24" ry="6" fill="#2E4A66" opacity=".32"/>
+    <g stroke="#20160F" stroke-width="1.2" opacity=".45" fill="none">
+      <path d="M356 316 q58 14 118 0"/>
+      <path d="M348 354 q66 16 134 0"/>
+      <path d="M346 390 q70 16 140 0"/>
+    </g>
+    <rect class="hit" x="326" y="264" width="180" height="184"/>
+  </g>
+
+  <g class="hot" data-hot="woodpile">
+    <ellipse cx="770" cy="456" rx="86" ry="12" fill="#000" opacity=".45"/>
+    <g stroke="#2A1D14" stroke-width="12" stroke-linecap="round">
+      <line x1="706" y1="438" x2="834" y2="412"/>
+      <line x1="708" y1="452" x2="836" y2="428"/>
+      <line x1="712" y1="418" x2="828" y2="394"/>
+      <line x1="718" y1="400" x2="822" y2="380"/>
+    </g>
+    <line x1="716" y1="436" x2="826" y2="413" stroke="#4A3624" stroke-width="1.2" opacity=".5"/>
+    <circle cx="740" cy="424" r="3" fill="#E0C077"/>
+    <rect x="736" y="423" width="10" height="2" fill="#E0C077"/>
+    <rect class="hit" x="696" y="368" width="152" height="106"/>
+  </g>
+
+  <g class="hot" data-hot="herbBlue">
+    <path d="M72 502 q2 -42 14 -58 q8 28 6 58 z" fill="#2E4738"/>
+    <path d="M94 502 q-4 -48 8 -66 q12 32 8 66 z" fill="#3C5A46"/>
+    <path d="M116 502 q4 -36 16 -50 q4 26 2 50 z" fill="#26402F"/>
+    <rect class="hit" x="62" y="430" width="80" height="78"/>
+  </g>
+  <g class="hot" data-hot="herbYellow">
+    <path d="M170 502 q0 -34 8 -46 q10 20 8 46 z" fill="#4A5A38"/>
+    <circle cx="164" cy="452" r="7.5" fill="#C2973E"/>
+    <circle cx="184" cy="462" r="6.5" fill="#D8B25E"/>
+    <circle cx="170" cy="470" r="5.5" fill="#B8873A"/>
+    <rect class="hit" x="150" y="440" width="52" height="68"/>
+  </g>
+  <g class="hot" data-hot="herbRed">
+    <path d="M240 502 q2 -32 10 -42 q8 18 6 42 z" fill="#3A3020"/>
+    <g fill="#8E2F25">
+      <circle cx="246" cy="450" r="6.5"/><circle cx="259" cy="443" r="5.5"/><circle cx="267" cy="454" r="5.5"/>
+      <circle cx="237" cy="460" r="5.5"/><circle cx="256" cy="462" r="5"/>
+    </g>
+    <circle cx="252" cy="454" r="3.4" fill="#E0C077"/>
+    <rect class="hit" x="226" y="434" width="58" height="74"/>
+  </g>
+
+  <g class="hot" data-hot="doorWeave2">
+    <rect x="0" y="256" width="34" height="146" fill="#070504"/>
+    <rect x="4" y="260" width="26" height="138" fill="#1C130D"/>
+    <rect x="4" y="260" width="26" height="138" fill="none" stroke="#3E2C1C" stroke-width="2"/>
+    <rect class="hit" x="0" y="250" width="48" height="158"/>
+  </g>
+</svg>
+</div>
+
+<!-- ========== 场景四：阁楼 ========== -->
+<div class="scene" id="sc-attic">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="aBeam" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#D6DFD2" stop-opacity=".34"/><stop offset="1" stop-color="#D6DFD2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="520" fill="#0C0A08"/>
+  <path d="M0 0 L0 108 L440 6 L880 108 L880 0 Z" fill="#060504"/>
+  <path d="M0 108 L440 6 L880 108" stroke="#3A2A1C" stroke-width="7" fill="none"/>
+  <path d="M0 108 L440 6 L880 108" stroke="#6B4E2C" stroke-width="1.4" fill="none" opacity=".55"/>
+  <rect y="108" width="880" height="300" fill="#161009"/>
+  <g stroke="#0A0705" stroke-width="1.2" opacity=".5">
+    <line x1="0" y1="150" x2="880" y2="148"/>
+    <line x1="0" y1="196" x2="880" y2="192"/>
+    <line x1="0" y1="242" x2="880" y2="238"/>
+    <line x1="0" y1="288" x2="880" y2="284"/>
+    <line x1="0" y1="334" x2="880" y2="330"/>
+    <line x1="0" y1="380" x2="880" y2="376"/>
+  </g>
+  <g stroke="#241811" stroke-width="9" opacity=".9">
+    <line x1="132" y1="74" x2="132" y2="408"/>
+    <line x1="748" y1="74" x2="748" y2="408"/>
+  </g>
+
+  <g>
+    <rect x="382" y="84" width="116" height="100" fill="#050403"/>
+    <rect x="386" y="88" width="108" height="92" fill="#9AA79B"/>
+    <rect x="386" y="88" width="108" height="42" fill="#BCC7B8" opacity=".65"/>
+    <g stroke="#2A1D14" stroke-width="3.4">
+      <line x1="440" y1="84" x2="440" y2="184"/>
+      <line x1="382" y1="134" x2="498" y2="134"/>
+    </g>
+    <rect x="382" y="84" width="116" height="100" fill="none" stroke="#3A2A1C" stroke-width="4"/>
+    <rect x="382" y="84" width="116" height="100" fill="none" stroke="#7A5A38" stroke-width="1" opacity=".5"/>
+  </g>
+
+  <rect y="408" width="880" height="112" fill="#1A130C"/>
+  <line x1="0" y1="408" x2="880" y2="408" stroke="#4A3624" stroke-width="1.4" opacity=".6"/>
+  <g stroke="#0A0705" stroke-width="1.1" opacity=".55">
+    <line x1="0" y1="444" x2="880" y2="440"/>
+    <line x1="0" y1="484" x2="880" y2="478"/>
+  </g>
+
+  <g class="hot" data-hot="atticBox">
+    <ellipse cx="414" cy="420" rx="108" ry="12" fill="#000" opacity=".55"/>
+    <rect x="316" y="288" width="196" height="128" rx="3" fill="#33241A"/>
+    <rect x="316" y="288" width="196" height="16" rx="3" fill="#4E3A26"/>
+    <rect x="316" y="288" width="196" height="128" rx="3" fill="none" stroke="#1A120B" stroke-width="2.2"/>
+    <rect x="330" y="318" width="168" height="84" fill="#2A1D14" opacity=".6"/>
+    <rect x="398" y="342" width="32" height="22" rx="1" fill="#B98A34"/>
+    <circle cx="414" cy="353" r="2.6" fill="#241A13"/>
+    <rect class="hit" x="308" y="280" width="212" height="144"/>
+  </g>
+
+  <g class="hot" data-hot="parts">
+    <ellipse cx="688" cy="418" rx="96" ry="12" fill="#000" opacity=".5"/>
+    <rect x="602" y="378" width="176" height="38" fill="#2A1D14"/>
+    <g stroke="#4E3A26" stroke-width="5" stroke-linecap="round">
+      <line x1="616" y1="372" x2="760" y2="348"/>
+      <line x1="620" y1="384" x2="754" y2="364"/>
+    </g>
+    <rect x="626" y="328" width="112" height="15" rx="2" fill="#3E2C1C" transform="rotate(-7 682 336)"/>
+    <g stroke="#8C8069" stroke-width="1.1" opacity=".7">
+      <line x1="638" y1="329" x2="638" y2="343"/>
+      <line x1="652" y1="327" x2="652" y2="341"/>
+      <line x1="666" y1="326" x2="666" y2="340"/>
+      <line x1="680" y1="325" x2="680" y2="339"/>
+      <line x1="694" y1="324" x2="694" y2="338"/>
+      <line x1="708" y1="323" x2="708" y2="337"/>
+      <line x1="722" y1="322" x2="722" y2="336"/>
+    </g>
+    <path d="M758 290 l26 -8 l10 22 l-26 8 z" fill="#33241A"/>
+    <rect class="hit" x="596" y="280" width="196" height="144"/>
+  </g>
+
+  <g class="hot" data-hot="stair">
+    <rect x="54" y="330" width="160" height="96" fill="#060504"/>
+    <g stroke="#3E2C1C" stroke-width="5" stroke-linecap="round">
+      <line x1="70" y1="334" x2="70" y2="414"/>
+      <line x1="104" y1="342" x2="104" y2="420"/>
+      <line x1="138" y1="350" x2="138" y2="426"/>
+      <line x1="172" y1="358" x2="172" y2="432"/>
+    </g>
+    <rect x="54" y="330" width="160" height="5" fill="#3E2C1C"/>
+    <rect class="hit" x="46" y="322" width="176" height="112"/>
+  </g>
+
+  <polygon points="382,184 498,184 700,478 240,478" fill="url(#aBeam)" opacity=".55" style="mix-blend-mode:screen" pointer-events="none"/>
+  <polygon points="382,184 498,184 560,478 330,478" fill="url(#aBeam)" opacity=".4" style="mix-blend-mode:screen" pointer-events="none"/>
+</svg>
+</div>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div class="dlg" id="dlg">
+        <p id="dlgT"></p>
+        <div class="dlgfoot">
+          <span id="dlgN"></span>
+          <button id="dlgNext" type="button">继续</button>
+        </div>
+      </div>
+      <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+    </section>
+
+    <aside id="side">
+      <div class="sblock">
+        <h2>当前目标</h2>
+        <p id="goal">先把织房看清楚。</p>
+      </div>
+      <div class="sblock">
+        <h2>线索笔记</h2>
+        <ul id="notes"><li class="empty">还没有记下任何东西。</li></ul>
+      </div>
+      <div class="sblock">
+        <h2>去往</h2>
+        <div class="exits" id="exits"></div>
+      </div>
+      <p class="tip">点场景里的物件查看。<br>先点行囊里的东西，再点物件，就是使用。</p>
+    </aside>
+  </main>
+
+  <div class="bottom">
+    <div class="invlabel">行囊</div>
+    <div class="inv" id="inv"><div class="hint">空空如也。</div></div>
+  </div>
+
+  <div class="band" aria-hidden="true"></div>
+</div>
+
+<div id="intro">
+  <div class="iband" aria-hidden="true"></div>
+  <p class="isub">土家织锦 · 通经断纬</p>
+  <h2>白果花</h2>
+  <p>祖母走了三年，织房一直锁着。<br>推开门，经线还绷在腰机上，<br>只断了一根纬。</p>
+  <button class="igo" id="startBtn" type="button">推门</button>
+  <p class="icredit">西兰卡普题材 · 点击解谜 · 建议戴耳机</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(id){ return document.getElementById(id); };
+var KEY = 'bgf_duanwei_v1';
+
+var S = {
+  scene:'weave',
+  inv:{},
+  f:{},
+  herb:{b:0,y:0,r:0},
+  dye:{water:false,b:0,y:0,r:0},
+  notes:[],
+  sel:null
+};
+
+var ITEMS = {
+  candle:{n:'半截蜡烛', d:'窗台边的半截蜡，还能点一炷香的工夫。'},
+  bucket:{n:'木桶', d:'桶底还湿着，提手磨得发亮。'},
+  water:{n:'一桶井水', d:'后山的井水，凉得刺手。'},
+  shuttle:{n:'木梭', d:'梭肚里还缠着一段没织完的线。'},
+  key:{n:'铜钥匙', d:'齿口磨圆了，开了很多年。'},
+  heddle:{n:'综片', d:'两片竹综，缺了一根边。'},
+  thread:{n:'靛蓝染线', d:'照祖母的方子染的：三蓝、一黄、半红。'},
+  pattern:{n:'纹样残片', d:'半张纸，画着白果花的一角。'}
+};
+
+var ICONS = {
+  candle:'<svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="29" rx="9" ry="2" fill="#3A2C21"/><rect x="12" y="13" width="8" height="15" fill="#E8DCC6"/><rect x="12" y="13" width="8" height="3" fill="#C2973E"/><path d="M16 5c2.6 4 2.6 6.2 0 8-2.6-1.8-2.6-4 0-8z" fill="#E9C583"/><line x1="16" y1="12.6" x2="16" y2="13.6" stroke="#241A13" stroke-width="1.2"/></svg>',
+  bucket:'<svg viewBox="0 0 32 32" fill="none"><path d="M7 10h18l-2.6 17H9.6z" fill="#4A382A" stroke="#8C8069" stroke-width="1.2"/><path d="M6 10h20" stroke="#C2973E" stroke-width="1.6"/><path d="M8.4 17h15.2" stroke="#8C8069" stroke-width="1"/></svg>',
+  water:'<svg viewBox="0 0 32 32" fill="none"><path d="M7 10h18l-2.6 17H9.6z" fill="#2A2018" stroke="#8C8069" stroke-width="1.2"/><path d="M9.4 12h13.2l-1 6.4H10.4z" fill="#31567E"/><path d="M6 10h20" stroke="#C2973E" stroke-width="1.6"/><path d="M12.5 21.5q3.5 2 7 0" stroke="#6E93BB" stroke-width="1.2"/></svg>',
+  shuttle:'<svg viewBox="0 0 32 32" fill="none"><path d="M4 16c4-6 20-6 24 0-4 6-20 6-24 0z" fill="#4A382A" stroke="#8C8069" stroke-width="1.2"/><path d="M11 16h10" stroke="#D8B25E" stroke-width="1.6"/><circle cx="16" cy="16" r="2" fill="#241A13"/></svg>',
+  key:'<svg viewBox="0 0 32 32" fill="none"><circle cx="11" cy="12" r="5" stroke="#C2973E" stroke-width="2"/><path d="M14.5 15.5L26 27" stroke="#C2973E" stroke-width="2.4"/><path d="M21.5 24.5l2.6 2.6M24.4 21.6l2.6 2.6" stroke="#C2973E" stroke-width="2"/></svg>',
+  heddle:'<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="9" width="20" height="14" rx="1.5" stroke="#C2973E" stroke-width="1.6"/><path d="M10 9v14M14 9v14M18 9v14M22 9v14" stroke="#8C8069" stroke-width="1"/></svg>',
+  thread:'<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="17" r="9" stroke="#3A5F86" stroke-width="2.4"/><circle cx="16" cy="17" r="5.4" stroke="#6E93BB" stroke-width="1.6"/><circle cx="16" cy="17" r="1.8" fill="#3A5F86"/></svg>',
+  pattern:'<svg viewBox="0 0 32 32" fill="none"><g transform="rotate(-4 16 16)"><path d="M6 7h20v18H6z" fill="#EAE0CB" stroke="#B8873A" stroke-width="1.2"/><path d="M11.5 12.5l4.5 4 4.5-4M16 16.5V24" stroke="#A83A2C" stroke-width="1.4"/></g></svg>'
+};
+
+/* ---------- 声音 ---------- */
+var AC = null;
+function ac(){
+  if(AC === null){
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ AC = false; }
+  }
+  return AC || null;
+}
+function beep(f, d, type, v, to){
+  var c = ac(); if(!c) return;
+  var t = c.currentTime;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f, t);
+  if(to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v || .05, t + .01);
+  g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + d + .03);
+}
+function nz(d, v, freq, q){
+  var c = ac(); if(!c) return;
+  var len = Math.max(1, Math.floor(c.sampleRate * d));
+  var buf = c.createBuffer(1, len, c.sampleRate);
+  var data = buf.getChannelData(0);
+  for(var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var src = c.createBufferSource(); src.buffer = buf;
+  var flt = c.createBiquadFilter();
+  flt.type = 'bandpass'; flt.frequency.value = freq || 1100; flt.Q.value = q || .8;
+  var g = c.createGain(); g.gain.value = v || .04;
+  src.connect(flt); flt.connect(g); g.connect(c.destination);
+  src.start();
+}
+function sfx(k){
+  switch(k){
+    case 'step': nz(.12, .05, 420, .7); break;
+    case 'pick': beep(880, .05, 'sine', .045); break;
+    case 'give': beep(520, .08, 'triangle', .05); beep(780, .12, 'triangle', .045); break;
+    case 'ok': beep(660, .09, 'sine', .05); setTimeout(function(){ beep(990, .16, 'sine', .045); }, 90); break;
+    case 'no': beep(150, .16, 'sawtooth', .035, 90); break;
+    case 'water': nz(.32, .05, 700, 1.2); break;
+    case 'unlock': beep(1200, .05, 'square', .03); setTimeout(function(){ beep(1600, .08, 'square', .025); }, 70); break;
+    case 'weave': nz(.06, .06, 2400, 2); break;
+    case 'open': beep(320, .3, 'sine', .05, 160); break;
+  }
+}
+
+/* ---------- 存档 ---------- */
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+}
+function rest(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return false;
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== 'object') return false;
+    S.scene = o.scene || 'weave';
+    S.inv = o.inv || {};
+    S.f = o.f || {};
+    S.herb = o.herb || {b:0,y:0,r:0};
+    S.dye = o.dye || {water:false,b:0,y:0,r:0};
+    S.notes = o.notes || [];
+    S.sel = null;
+    return true;
+  } catch(e){ return false; }
+}
+
+/* ---------- 对话 ---------- */
+var dq = [], dcb = null;
+function say(lines, cb){
+  if(typeof lines === 'string') lines = [lines];
+  dq = lines.slice(); dcb = cb || null;
+  nextLine();
+}
+function nextLine(){
+  if(!dq.length){
+    $('dlg').classList.remove('show');
+    var f = dcb; dcb = null;
+    if(f) setTimeout(f, 90);
+    return;
+  }
+  var t = dq.shift();
+  $('dlgT').innerHTML = t;
+  $('dlgN').textContent = dq.length ? '还有 ' + dq.length + ' 段' : '';
+  $('dlgNext').textContent = dq.length ? '继续' : '知道了';
+  $('dlg').classList.add('show');
+}
+
+var tt = null;
+function toast(t){
+  var el = $('toast');
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+}
+
+function note(t){
+  for(var i = 0; i < S.notes.length; i++) if(S.notes[i] === t) return;
+  S.notes.push(t);
+  renderNotes();
+}
+function give(id){
+  if(S.inv[id]) return;
+  S.inv[id] = true;
+  renderInv();
+  sfx('give');
+  toast('得到：' + ITEMS[id].n);
+}
+function drop(id){
+  if(!S.inv[id]) return;
+  delete S.inv[id];
+  if(S.sel === id) S.sel = null;
+  renderInv();
+}
+
+/* ---------- 渲染 ---------- */
+function renderInv(){
+  var box = $('inv');
+  var keys = Object.keys(ITEMS).filter(function(k){ return S.inv[k]; });
+  if(!keys.length){
+    box.innerHTML = '<div class="hint">空空如也。</div>';
+    return;
+  }
+  var h = '';
+  keys.forEach(function(k){
+    h += '<div class="slot' + (S.sel === k ? ' sel' : '') + '" data-item="' + k + '" title="' + ITEMS[k].n + '">'
+       + ICONS[k] + '<span>' + ITEMS[k].n + '</span></div>';
+  });
+  box.innerHTML = h;
+}
+function renderNotes(){
+  var ul = $('notes');
+  if(!S.notes.length){
+    ul.innerHTML = '<li class="empty">还没有记下任何东西。</li>';
+    return;
+  }
+  ul.innerHTML = S.notes.map(function(n){ return '<li>' + n + '</li>'; }).join('');
+}
+var EXITS = {
+  weave:[['hall','堂屋'],['yard','后院'],['attic','阁楼']],
+  hall:[['weave','织房'],['yard','后院']],
+  yard:[['weave','织房'],['hall','堂屋']],
+  attic:[['weave','织房']]
+};
+function renderExits(){
+  var box = $('exits');
+  var h = '';
+  EXITS[S.scene].forEach(function(p){
+    h += '<button type="button" data-go="' + p[0] + '">' + p[1] + '</button>';
+  });
+  box.innerHTML = h;
+}
+function goalText(){
+  if(S.f.ending) return '三个说法，你选了一个。可以重来一次。';
+  if(S.f.woven) return '花织完了。匣子里的东西，你现在可以看了。';
+  if(S.f.wefted && !S.inv.pattern) return '还差最后一角纹样。祖母把它锁在匣子里。';
+  if(S.f.wefted) return '把纹样残片拼上经线。';
+  if(S.f.opened) return '经线开了口，用梭子把纬穿过去。';
+  if(S.f.heddled) return '按织锦四角的记号顺序，踩下四块踏板。';
+  if(S.f.threaded) return '还缺综片。阁楼的旧零件堆里也许有。';
+  if(S.inv.thread) return '把靛蓝染线装上腰机。';
+  if(S.f.recipe) return '照方子配染：井水，三把蓝草、一把黄栀、半把红花。';
+  if(S.inv.water) return '水有了，去染缸。方子在堂屋香炉下面。';
+  if(S.inv.bucket) return '有桶了，去井边打水。';
+  if(S.f.gotShuttle) return '梭子有了。后院有井、有染缸，还有一垛柴。';
+  return '先把这间屋子看清楚。';
+}
+function stageText(){
+  if(S.f.woven || S.f.ending) return '四 · 花开';
+  if(S.f.opened || S.f.wefted) return '三 · 织花';
+  if(S.f.threaded || S.f.heddled) return '二 · 上机';
+  if(S.inv.water || S.f.dyeReady) return '一 · 染线';
+  return '一 · 寻线';
+}
+function render(){
+  renderInv(); renderNotes(); renderExits();
+  $('goal').textContent = goalText();
+  $('stageLabel').textContent = stageText();
+}
+
+/* ---------- 场景 ---------- */
+function go(sc){
+  if(S.scene === sc) return;
+  if(sc === 'attic' && !S.f.atticLit){
+    if(!S.inv.candle){
+      say('梯子上头一片黑，什么都看不见。<br><i>得找一样能点的东西。</i>');
+      sfx('no');
+      return;
+    }
+    if(!S.inv.key){
+      say(['梯子顶端有一块盖板，挂着一把铜锁。',
+           '<i>钥匙不在织房里。</i>']);
+      sfx('no');
+      return;
+    }
+    S.f.atticLit = true;
+    toast('你点亮了蜡烛');
+    sfx('ok');
+  }
+  S.scene = sc;
+  S.sel = null;
+  document.querySelectorAll('.scene').forEach(function(el){
+    el.classList.toggle('on', el.id === 'sc-' + sc);
+  });
+  sfx('step');
+  render(); save();
+}
+
+/* ---------- 热点 ---------- */
+function hot(id){
+  if(S.sel && tryUse(S.sel, id)) return;
+  switch(id){
+
+  case 'doorHall': go('hall'); return;
+  case 'doorWeave': go('weave'); return;
+  case 'doorWeave2': go('weave'); return;
+  case 'stair': go('weave'); return;
+
+  case 'loom':
+    if(S.f.woven){
+      say('白果花在经线上开着。祖母说过，花不能织太密，密了不服帖。');
+      return;
+    }
+    if(S.f.wefted){
+      if(!S.inv.pattern){
+        say(['纬补上了，花还差最后一角。',
+             '祖母把那一角<b>锁在匣子里</b>。她大概知道，总有人会回来织完它。']);
+      } else {
+        puzzleUI();
+      }
+      return;
+    }
+    if(S.f.opened){
+      if(S.inv.shuttle){
+        say(['你把梭子从上下两层经线之间穿过去。',
+             '梭子过处，断口合上了。<br><i>咔。</i>']);
+        S.f.wefted = true;
+        sfx('weave'); setTimeout(function(){ sfx('weave'); }, 180);
+        render(); save();
+        return;
+      }
+      say('经线上下分开了口。<br>要穿纬，得有一把<b>梭子</b>。');
+      return;
+    }
+    if(S.f.heddled){
+      say('四块踏板就在机脚。<br>踩错一顺序，经线就绞住了。');
+      pedalsUI();
+      return;
+    }
+    if(S.f.threaded){
+      if(S.inv.heddle){
+        S.f.heddled = true;
+        say(['你把两片竹综挂上机架，缺的那根边正好卡住。',
+             '<b>四块踏板</b>连上了综片。']);
+        sfx('ok'); render(); save();
+        return;
+      }
+      say('线上机了，可<b>综片</b>缺一片，经线开不了口。');
+      return;
+    }
+    if(S.inv.thread){
+      S.f.threaded = true;
+      drop('thread');
+      say(['你把靛蓝的线绕上梭杆，穿过经线。',
+           '线一进门，整间屋子像是醒了一下。',
+           '可综片还缺一片——<i>没它，经线分不了上下。</i>']);
+      sfx('ok'); render(); save();
+      return;
+    }
+    if(!S.f.viewedLoom){
+      S.f.viewedLoom = true;
+      say(['经线还绷着，中间空出一指宽。',
+           '断口的两头翘着，像两根没说完的话。',
+           '<i>要补这一纬，得有同样粗的线。</i>']);
+      note('腰机断了纬，要一根染好的粗线。');
+      render(); save();
+      return;
+    }
+    say('断口还在那儿。没有线，说什么都是空的。');
+    return;
+
+  case 'tapestry':
+    tapestryUI();
+    return;
+
+  case 'basket':
+    if(S.inv.candle || S.f.atticLit){
+      say('篮底只剩下几粒染过的线头。');
+      return;
+    }
+    give('candle');
+    say('竹篮里躺着半截蜡烛。<br>蜡烛很短，可祖母把它削得很平，像是随时准备再点一次。');
+    return;
+
+  case 'ladder':
+    go('attic');
+    return;
+
+  case 'roll':
+    say('一卷没织完的织锦，花纹停在半朵花上。<br>断口剪得很齐——她不是织不下去，是不想织了。');
+    return;
+
+  case 'photo':
+    if(!S.f.sawPhoto){
+      S.f.sawPhoto = true;
+      say(['相框里两个人，左边那个是年轻时的祖母，头发梳得很紧。',
+           '照片背后用铅笔写着：<b>1987.4.18　第一次上机</b>。']);
+      note('照片背面：1987.4.18 第一次上机。');
+      render(); save();
+      return;
+    }
+    say('1987 年 4 月 18 日。她那年十九岁。');
+    return;
+
+  case 'shrine':
+    if(!S.f.sawShrine){
+      S.f.sawShrine = true;
+      say(['三块牌位。最右边那块，字是新刻的。',
+           '香灰积了很厚，中间有一道指印——有人常常来拨。']);
+      note('神龛最右的牌位，字是新刻的。');
+      render(); save();
+      return;
+    }
+    say('香灰上又落了一层。');
+    return;
+
+  case 'censer':
+    if(!S.f.recipe){
+      S.f.recipe = true;
+      say(['香炉底下压着一张纸，是祖母的字：',
+           '<b>「三把蓝草，一把黄栀，半把红花，后山的井水。<br>水要凉，手要快。」</b>',
+           '纸角画着一个小缸，缸口三道横线。']);
+      note('染方：三把蓝草、一把黄栀、半把红花，后山井水。');
+      render(); save();
+      return;
+    }
+    say('「水要凉，手要快。」<br>她写字用力，纸背都透了。');
+    return;
+
+  case 'box':
+    if(S.f.boxOpen){
+      patternUI();
+      return;
+    }
+    lockUI();
+    return;
+
+  case 'cabinet':
+    if(S.f.gotShuttle){
+      say('柜子里只剩几件旧衣裳，樟脑味很重。');
+      return;
+    }
+    give('shuttle');
+    S.f.gotShuttle = true;
+    say(['柜门一开，樟脑味冲出来。',
+         '最上层放着一把<b>木梭</b>，梭肚里还缠着线。',
+         '线是断的，绕了一半就停了。']);
+    render(); save();
+    return;
+
+  case 'doorWeaveHall': go('weave'); return;
+
+  case 'well':
+    if(S.inv.water){
+      say('井水很静，能看见自己的脸。<br>井壁上长着一层滑苔。');
+      return;
+    }
+    if(!S.inv.bucket){
+      say('井口太低，手够不到水面。<br>井台边好像有只桶。');
+      return;
+    }
+    drop('bucket');
+    give('water');
+    sfx('water');
+    say(['你把桶放下去，绳子吃住了力。<br>提上来的时候，桶壁全是水珠。',
+         '<i>后山的井水，凉得刺手。</i>']);
+    return;
+
+  case 'bucketSpot':
+    if(S.inv.bucket || S.inv.water){
+      say('桶已经拿走了。井台边留下一圈干印。');
+      return;
+    }
+    give('bucket');
+    say('一只倒扣的木桶，桶底还湿着。<br>像是昨天才用过。');
+    return;
+
+  case 'vat':
+    if(!S.dye.water){
+      if(S.inv.water){
+        S.dye.water = true;
+        drop('water');
+        sfx('water');
+        say(['你把一桶井水倒进染缸。水面上浮起一层灰。',
+             '缸底那层壳慢慢化开，颜色沉下去，像天黑了。'], function(){ vatUI(); });
+        render(); save();
+        return;
+      }
+      say(['染缸是干的。缸底结着一层深色的壳，',
+           '刮一下，指腹立刻染成蓝黑。',
+           '<i>得先有水。</i>']);
+      return;
+    }
+    vatUI();
+    return;
+
+  case 'rack':
+    say(['晾架上挂过线。三根麻绳，一红一黄一蓝。',
+         '线早收走了，绳上还留着染色的印子。']);
+    note('晾架上有红、黄、蓝三色染痕。');
+    return;
+
+  case 'woodpile':
+    if(S.inv.key){
+      say('柴堆翻过一遍，底下是潮的。');
+      return;
+    }
+    give('key');
+    say(['你抽开第三根柴，听见金属碰木头的轻响。',
+         '一把<b>铜钥匙</b>卡在缝里，齿口磨得发圆。']);
+    return;
+
+  case 'herbBlue':
+    if(S.herb.b >= 3){ say('这一丛已经被你掐得只剩根了。'); return; }
+    S.herb.b++;
+    sfx('pick');
+    say('你掐下' + (S.herb.b === 1 ? '第一' : S.herb.b === 2 ? '第二' : '第三') + '把蓝草，指缝立刻泛出青黑。<br><i>手上：' + S.herb.b + ' 把。</i>');
+    save();
+    return;
+
+  case 'herbYellow':
+    if(S.herb.y >= 1){ say('黄栀只剩青果，还得再晒几天。'); return; }
+    S.herb.y = 1;
+    sfx('pick');
+    say('一颗熟透的黄栀，捏开是橙黄的汁。<br><i>手上：1 把。</i>');
+    save();
+    return;
+
+  case 'herbRed':
+    if(S.herb.r >= 1){ say('红花的花期短，这一丛只够掐半把。'); return; }
+    S.herb.r = 1;
+    sfx('pick');
+    say('红花要趁露水没干时掐。<br><i>手上：半把。</i>');
+    save();
+    return;
+
+  case 'atticBox':
+    if(S.f.gotBook){
+      say('箱子里只剩一层旧棉絮。');
+      return;
+    }
+    S.f.gotBook = true;
+    say(['箱子里是一本硬壳笔记本，纸边卷了。',
+         '祖母的字一行一行，写的是六个县里六种讲法：',
+         '<b>兄死化树、父死化树、坠树而亡、白果雀、布谷鸟、四月十八。</b>',
+         '最后一页写着：<i>「先起花，走枝，填心，锁边，落款。」</i>']);
+    note('笔记本：白果花有六种讲法，没有一种能盖住另一种。');
+    note('织序：起花 → 走枝 → 填心 → 锁边 → 落款。');
+    render(); save();
+    return;
+
+  case 'parts':
+    if(S.inv.heddle || S.f.heddled){
+      say('旧机件堆里还剩几根竹片。');
+      return;
+    }
+    give('heddle');
+    say(['一堆拆下来的旧机件：竹筘、木轴、几片断综。',
+         '你挑出两片还算完整的<b>综片</b>，缺一根边，但能用。']);
+    return;
+  }
+}
+
+/* ---------- 道具使用 ---------- */
+function tryUse(item, h){
+  if(item === 'candle'){
+    if(h === 'ladder' || h === 'stair'){ go('attic'); return true; }
+    say('这里不用点灯。'); return true;
+  }
+  if(item === 'bucket' && (h === 'well' || h === 'bucketSpot')){
+    S.sel = null; renderInv(); hot(h); return true;
+  }
+  if(item === 'water' && h === 'vat'){
+    S.dye.water = true;
+    drop('water');
+    sfx('water');
+    say(['你把一桶井水倒进染缸。水面上浮起一层灰。',
+         '缸底那层壳慢慢化开，颜色沉下去，像天黑了。']);
+    render(); save(); return true;
+  }
+  if(h === 'loom' && (item === 'thread' || item === 'heddle' || item === 'shuttle' || item === 'pattern')){
+    S.sel = null; renderInv(); hot('loom'); return true;
+  }
+  if(item === 'pattern' && h === 'box'){
+    S.sel = null; renderInv(); hot('box'); return true;
+  }
+  if(item === 'key' && (h === 'ladder' || h === 'stair')){
+    say('钥匙是开梯子顶上那块盖板的。'); return true;
+  }
+  say('这样用不上。'); sfx('no'); return true;
+}
+
+/* ---------- 弹层 ---------- */
+function openModal(h){
+  $('mbox').innerHTML = h;
+  $('modal').classList.add('show');
+}
+function closeModal(){
+  $('modal').classList.remove('show');
+  $('mbox').innerHTML = '';
+}
+
+/* ---------- 织锦大图 ---------- */
+function tapestryUI(){
+  var h = '<h3>墙上那幅织锦</h3><p class="sub">四十八勾 · 织房西墙</p>'
+  + '<div style="background:#160F0C;border:1px solid rgba(194,151,62,.3);padding:8px;margin-bottom:12px">'
+  + '<svg viewBox="0 0 300 324" style="width:100%;height:auto;display:block">'
+  + '<rect x="14" y="14" width="272" height="272" fill="url(#pDbl)"/>'
+  + '<rect x="14" y="14" width="272" height="272" fill="none" stroke="#C2973E" stroke-width="2"/>'
+  + '<rect x="26" y="26" width="248" height="248" fill="none" stroke="#E8DCC6" stroke-width=".7" opacity=".4"/>'
+  + '<g stroke="#F6EBD0" stroke-width="2.8" fill="none" stroke-linecap="square">'
+  +   '<path d="M36 42 h24 v24 h-14 v-14"/>'
+  +   '<path d="M246 42 v24 M234 54 h24 M234 42 h12 v12"/>'
+  +   '<path d="M36 270 l24 -18 v18 z"/>'
+  + '</g>'
+  + '<g fill="#F6EBD0"><circle cx="250" cy="256" r="4.2"/><circle cx="250" cy="268" r="4.2"/><circle cx="239" cy="262" r="4.2"/><circle cx="261" cy="262" r="4.2"/></g>'
+  + '<g fill="#E0C077">'
+  +   '<circle cx="38" cy="31" r="3.2"/><circle cx="48" cy="31" r="3.2"/>'
+  +   '<circle cx="232" cy="31" r="3.2"/><circle cx="242" cy="31" r="3.2"/><circle cx="252" cy="31" r="3.2"/><circle cx="262" cy="31" r="3.2"/>'
+  +   '<circle cx="38" cy="281" r="3.2"/>'
+  +   '<circle cx="232" cy="281" r="3.2"/><circle cx="242" cy="281" r="3.2"/><circle cx="252" cy="281" r="3.2"/>'
+  + '</g>'
+  + '<g opacity=".5" stroke="#F6EBD0" stroke-width="1.3" fill="none">'
+  +   '<path d="M150 116 q18 -24 36 0 q24 18 0 36 q-18 24 -36 0 q-24 -18 0 -36z"/>'
+  +   '<circle cx="150" cy="134" r="6"/>'
+  + '</g>'
+  + '<text x="150" y="310" font-size="11" fill="#D8B25E" text-anchor="middle" letter-spacing="7" font-family="Segoe UI,Arial,sans-serif">3-1-4</text>'
+  + '</svg></div>'
+  + '<p>四角各刻一个记号：<b>勾</b>、<b>万字</b>、<b>阳雀</b>、<b>白果花</b>。每个记号旁边有几粒点。</p>'
+  + '<p style="color:#958A79;font-size:11.5px">底下一行是边款，用线头绣的，不是印的。</p>'
+  + '<button class="mclose" id="tapClose" style="width:100%;margin-top:6px">退开</button>';
+  openModal(h);
+  if(!S.f.viewedTapestry){
+    S.f.viewedTapestry = true;
+    note('织锦边款：3-1-4。');
+    note('四角记号与点数：阳雀 1、勾 2、白果花 3、万字 4。');
+    render(); save();
+  }
+}
+
+/* ---------- 密码锁 ---------- */
+var LK = [0,0,0];
+function lockUI(){ LK = [0,0,0]; paintLock(); }
+function paintLock(){
+  var h = '<h3>木匣</h3><p class="sub">三格铜轮 · 停在 0-0-0</p><div class="lock">';
+  for(var i = 0; i < 3; i++){
+    h += '<div class="d"><button type="button" data-lk="' + i + '" data-dir="1">&#9650;</button>'
+      + '<div class="v">' + LK[i] + '</div>'
+      + '<button type="button" data-lk="' + i + '" data-dir="-1">&#9660;</button></div>';
+  }
+  h += '</div><p class="vatstate">匣面刻着一朵没开的花。三格铜轮咬得很紧。</p>'
+    + '<div style="display:flex;gap:8px"><button class="dobtn" id="lockOk" style="margin:0">开 锁</button>'
+    + '<button class="mclose" id="lockClose" style="flex:0 0 96px">退开</button></div>';
+  openModal(h);
+}
+function tryLock(){
+  if(LK[0] === 3 && LK[1] === 1 && LK[2] === 4){
+    S.f.boxOpen = true;
+    closeModal();
+    sfx('unlock');
+    give('pattern');
+    note('匣中字条：故事我没学会，只学会了织。');
+    say(['三格铜轮咬住，匣盖弹开一条缝。',
+         '里面是半张纹样纸、一缕线、一张字条。',
+         '字条上写：<b>「故事我没学会，只学会了织。」</b>']);
+    render(); save();
+  } else {
+    sfx('no');
+    toast('铜轮弹回原处。');
+  }
+}
+
+/* ---------- 染缸 ---------- */
+function vatUI(){ paintVat(); }
+function paintVat(){
+  var d = S.dye;
+  var h = '<h3>染缸</h3><p class="sub">水已经注满 · 料按把投</p><div style="margin:10px 0 12px">';
+  [['b','蓝草'],['y','黄栀'],['r','红花']].forEach(function(p){
+    var k = p[0];
+    h += '<div class="vatrow"><span class="nm">' + p[1] + '</span><span class="ct">'
+      + '<button type="button" data-vat="' + k + '" data-dir="-1">&#8722;</button>'
+      + '<b>' + d[k] + '</b>'
+      + '<button type="button" data-vat="' + k + '" data-dir="1">&#43;</button></span></div>';
+  });
+  h += '</div>';
+  h += '<p class="vatstate">手边还有：蓝草 ' + S.herb.b + ' 把 · 黄栀 ' + S.herb.y + ' 把 · 红花 ' + (S.herb.r ? '半把' : '0') + '</p>';
+  h += '<button class="dobtn" id="vatDo">开 染</button>'
+    + '<button class="mclose" id="vatClose" style="width:100%;margin-top:8px">先不染</button>';
+  openModal(h);
+}
+function doDye(){
+  var d = S.dye;
+  if(d.b === 3 && d.y === 1 && d.r === 1){
+    S.f.dyeReady = true;
+    S.dye = {water:false, b:0, y:0, r:0};
+    give('thread');
+    closeModal();
+    sfx('ok');
+    say(['线在缸里浸了三遍。提起来是深靛，见风转成近黑。',
+         '祖母说过：<b>水要凉，手要快</b>。凉水锁色，快手不花。']);
+    render(); save();
+  } else {
+    d.b = 0; d.y = 0; d.r = 0;
+    sfx('no');
+    toast('颜色发灰，浮起一层沫。你把料捞出来，摊在石头上还能用。');
+    paintVat();
+  }
+}
+
+/* ---------- 踏板 ---------- */
+var PSEQ = [];
+var PANS = ['bird','gou','flower','wan'];
+var PSYM = {gou:'勾', wan:'万字', bird:'阳雀', flower:'白果花'};
+function pedalsUI(){ PSEQ = []; paintPedals(); }
+function paintPedals(){
+  var h = '<h3>四块踏板</h3><p class="sub">按织锦上的次序踩</p>'
+    + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0">';
+  ['gou','wan','bird','flower'].forEach(function(k){
+    h += '<button type="button" class="pedal' + (PSEQ.indexOf(k) >= 0 ? ' done' : '') + '" data-pedal="' + k + '">' + PSYM[k] + '</button>';
+  });
+  h += '</div><p class="vatstate">'
+    + (PSEQ.length ? '已踩：' + PSEQ.map(function(k){ return PSYM[k]; }).join(' → ') : '还没有踩。')
+    + '</p><button class="mclose" id="pclose" style="width:100%">退开</button>';
+  openModal(h);
+}
+function pressPedal(k){
+  if(PSEQ.length >= 4 || PSEQ.indexOf(k) >= 0) return;
+  PSEQ.push(k);
+  sfx('weave');
+  paintPedals();
+  if(PSEQ.length === 4){
+    var ok = PSEQ.join(',') === PANS.join(',');
+    setTimeout(function(){
+      if(ok){
+        S.f.opened = true;
+        closeModal();
+        sfx('ok');
+        say(['四块踏板依次落下去，经线分成了上下两层。',
+             '中间开出一道口子，正好够一把梭子过去。']);
+        render(); save();
+      } else {
+        PSEQ = [];
+        paintPedals();
+        sfx('no');
+        toast('经线绞住了。你把踏板复位，重新来过。');
+      }
+    }, 300);
+  }
+}
+
+/* ---------- 拼样 ---------- */
+var PORDER = ['p1','p2','p3','p4','p5'];
+var PPLACE = [null,null,null,null,null];
+var PSEL = null;
+var PGFX = {
+  p1:'<path d="M30 46 C16 46 12 28 22 22 C28 18 32 18 38 22 C48 28 44 46 30 46Z" fill="none" stroke="#C2973E" stroke-width="2"/><path d="M30 22V8M22 22l-8-8M38 22l8-8" stroke="#A83A2C" stroke-width="2"/>',
+  p2:'<path d="M8 50 Q22 50 26 34 Q30 18 48 16" fill="none" stroke="#3A5F86" stroke-width="2.6"/><path d="M26 34 q-9 -1 -11 7" fill="none" stroke="#3A5F86" stroke-width="1.6"/>',
+  p3:'<circle cx="30" cy="30" r="11" fill="none" stroke="#E0C077" stroke-width="2.2"/><circle cx="30" cy="30" r="3.2" fill="#E0C077"/><path d="M30 11v7M30 42v7M11 30h7M42 30h7" stroke="#E0C077" stroke-width="1.6"/>',
+  p4:'<path d="M10 14h8v8h8v-8h8v8h8v-8h8v34H10z" fill="none" stroke="#A83A2C" stroke-width="2.2"/>',
+  p5:'<rect x="17" y="17" width="26" height="26" fill="none" stroke="#A83A2C" stroke-width="2.4"/><path d="M23 30h14M30 23v14" stroke="#A83A2C" stroke-width="1.8"/>'
+};
+function pieceSVG(id){ return '<svg viewBox="0 0 60 60" aria-hidden="true">' + PGFX[id] + '</svg>'; }
+function puzzleUI(){
+  PPLACE = [null,null,null,null,null];
+  PSEL = null;
+  paintPuzzle();
+}
+function paintPuzzle(){
+  var h = '<h3>最后一角</h3><p class="sub">起花 · 走枝 · 填心 · 锁边 · 落款</p>'
+    + '<div class="puzzle" style="grid-template-columns:repeat(5,1fr)">';
+  for(var i = 0; i < 5; i++){
+    h += '<div class="pz' + (PPLACE[i] ? ' right' : '') + '" data-slot="' + i + '">'
+      + (PPLACE[i] ? pieceSVG(PPLACE[i]) : '') + '</div>';
+  }
+  h += '</div><div class="tray">' + trayHTML() + '</div>'
+    + '<p style="font-size:11px;color:#958A79;margin-top:4px">点一块，再点上面一格。放错了会退回来。</p>'
+    + '<button class="mclose" id="pzClose" style="width:100%;margin-top:8px">先放下</button>';
+  openModal(h);
+}
+function trayHTML(){
+  var used = PPLACE.filter(Boolean);
+  var left = PORDER.filter(function(p){ return used.indexOf(p) < 0; });
+  if(!left.length) return '<span style="font-size:11px;color:#958A79">块都用完了。</span>';
+  return left.map(function(p){
+    return '<div class="pc' + (PSEL === p ? ' sel' : '') + '" data-piece="' + p + '">' + pieceSVG(p) + '</div>';
+  }).join('');
+}
+function placePiece(i){
+  if(!PSEL){ toast('先在下面挑一块。'); return; }
+  if(PPLACE[i]){ toast('这一格已经填了。'); return; }
+  var next = PPLACE.indexOf(null);
+  if(i !== next){ toast('要从头一针一针来。'); sfx('no'); return; }
+  if(PORDER[i] !== PSEL){ toast('这一块对不上经线。'); sfx('no'); PSEL = null; paintPuzzle(); return; }
+  PPLACE[i] = PSEL;
+  PSEL = null;
+  sfx('weave');
+  paintPuzzle();
+  if(PPLACE.indexOf(null) < 0){
+    S.f.woven = true;
+    save(); render();
+    setTimeout(function(){
+      closeModal();
+      sfx('ok');
+      say(['五块接上，白果花在经线上开了。',
+           '花瓣是断的。隔两步看，还是一朵。',
+           '<i>她说过：花不能织太密，密了不服帖。</i>'], function(){ endingUI(); });
+    }, 360);
+  }
+}
+
+/* ---------- 残片 ---------- */
+function patternUI(){
+  openModal('<h3>纹样残片</h3><p class="sub">半张纸 · 白果花一角</p>'
+    + '<div style="background:#EAE0CB;padding:10px;margin-bottom:12px">'
+    + '<svg viewBox="0 0 200 150" style="width:100%;height:auto;display:block">'
+    + '<path d="M100 118 C58 118 44 74 72 56 C88 46 100 46 100 46 C100 46 112 46 128 56 C156 74 142 118 100 118Z" fill="none" stroke="#A83A2C" stroke-width="2.2"/>'
+    + '<circle cx="100" cy="84" r="10" fill="none" stroke="#A83A2C" stroke-width="1.6"/>'
+    + '<path d="M100 46 V20 M100 118 V140 M72 56 L44 30 M128 56 L156 30" stroke="#7C2B22" stroke-width="1.6"/>'
+    + '<path d="M100 84 h34 M100 84 h-34" stroke="#7C2B22" stroke-width="1" opacity=".6"/>'
+    + '<text x="100" y="142" font-size="7" fill="#7C2B22" text-anchor="middle" letter-spacing="3">起 走 填 锁 款</text>'
+    + '</svg></div>'
+    + '<p>纸从中间撕开，另一半不知去向。背面有五个小字，是织序。</p>'
+    + '<button class="mclose" id="patClose" style="width:100%;margin-top:6px">收好</button>');
+}
+
+/* ---------- 结局 ---------- */
+function endingUI(){
+  var h = '<h3>白果花</h3><p class="sub">花织完了 · 剩下的是说法</p>'
+    + '<p>经线上是一朵白果花。可它到底从哪儿来，六个县有六种讲法。</p>'
+    + '<div class="ends">'
+    + '<button type="button" data-end="hist"><b>史学解</b><span>它是被档案和命名造出来的。</span></button>'
+    + '<button type="button" data-end="doc"><b>文献解</b><span>它本来就没有「原版」。</span></button>'
+    + '<button type="button" data-end="mem"><b>记忆解</b><span>它没失传，只是换了个地方待着。</span></button>'
+    + '</div>';
+  openModal(h);
+}
+var ENDS = {
+  hist:{
+    t:'史学解',
+    b:['1950 年代，民族识别的工作队进了武陵山。「土家」被写进档案，织锦被命名为「西兰卡普」，传说被整理成文本，收进资料本。',
+       '这套命名让手艺有了名分，也让故事离开了原来的用法——过去讲故事，是为了让女孩记住织序；后来故事印在纸上，织序另写在笔记本里。',
+       '祖母没进过工作队。她只是把「起花、走枝、填心、锁边、落款」背了下来。']
+  },
+  doc:{
+    t:'文献解',
+    b:['六个县，六种讲法：兄死化树、父死化树、坠树而亡、白果雀、布谷鸟、四月十八。',
+       '每一个地方都说自己讲的是真的。可它们互相拆台。',
+       '所以问题不是「哪一个是真的」，而是「同一个故事，为什么在六个地方长成了六样」——因为每个地方都要用它解释自己那一片山、那一季花、那一桩婚事。']
+  },
+  mem:{
+    t:'记忆解',
+    b:['祖母没讲过这个故事。',
+       '她只讲过：纬要拉紧，不然花会散；线要染透，不然洗两次就白。',
+       '她说的是手艺。故事在她那儿是手感，不是情节。',
+       '所以不是传说失传了，是它换了个地方待着——从嘴上，搬到了手上。']
+  }
+};
+function pickEnd(k){
+  S.f.ending = k;
+  save();
+  var e = ENDS[k];
+  var html = '<h3>' + e.t + '</h3><p class="sub">结局 · 花开花落</p>'
+    + e.b.map(function(p){ return '<p>' + p + '</p>'; }).join('')
+    + '<div style="border-top:1px solid rgba(240,233,218,.14);margin-top:14px;padding-top:12px">'
+    + '<p style="font-size:11px;line-height:1.85;color:#958A79">匣里还有半张照片、一缕线。<br>字条上写着：故事我没学会，只学会了织。</p>'
+    + '<p style="font-size:10.5px;line-height:1.8;color:#6F6558">本作纹样、六种异文、染方、织序均取自现有资料库；异文并列，不判唯一起源地。</p>'
+    + '</div><button class="mclose" id="endClose" style="width:100%;margin-top:10px">合上匣子</button>';
+  openModal(html);
+  sfx('open');
+}
+
+/* ---------- 提示 ---------- */
+function hint(){
+  if(S.f.ending) return ['三个说法都听过了。想再走一遍，点右上角的「重来」。'];
+  if(S.f.woven) return ['花织完了。回堂屋，木匣里还有东西。'];
+  if(S.f.wefted){
+    if(S.inv.pattern) return ['点腰机，把纹样残片拼上经线。'];
+    return ['还差最后一角。回堂屋开木匣——三格铜轮的密码，绣在织锦的边款上：3-1-4。'];
+  }
+  if(S.f.opened) return ['经线开了口。点腰机，用梭子把纬穿过去。'];
+  if(S.f.heddled) return ['去西墙看那幅织锦。四角记号旁边的粒数是：阳雀 1、勾 2、白果花 3、万字 4。回腰机按这个次序踩。'];
+  if(S.f.threaded) return ['综片在阁楼的旧零件堆里。上楼要蜡烛（织房竹篮）和铜钥匙（后院柴堆）。'];
+  if(S.inv.thread) return ['点腰机，把靛蓝染线装上。'];
+  if(S.f.recipe){
+    if(S.inv.water) return ['去后院染缸。方子是三把蓝草、一把黄栀、半把红花。'];
+    return ['先打水：后院井台边有木桶。打完水再去染缸投料。'];
+  }
+  if(S.inv.water) return ['去后院染缸。方子压在堂屋香炉下面。'];
+  if(S.inv.bucket) return ['去后院井边，点井打水。'];
+  if(S.f.gotShuttle) return ['后院有井、有染缸、有一垛柴。柴堆里好像卡着什么。'];
+  return ['先看三处：西墙的织锦、地上的腰机、墙角的竹篮。堂屋在左边那道门里。'];
+}
+
+/* ---------- 重置 ---------- */
+function reset(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  location.reload();
+}
+
+/* ---------- 事件 ---------- */
+$('scenes').addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('.hot') : null;
+  if(!el) return;
+  hot(el.getAttribute('data-hot'));
+});
+$('inv').addEventListener('click', function(e){
+  var s = e.target.closest ? e.target.closest('.slot') : null;
+  if(!s) return;
+  var id = s.getAttribute('data-item');
+  S.sel = (S.sel === id) ? null : id;
+  renderInv();
+  sfx('pick');
+});
+$('exits').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button') : null;
+  if(!b) return;
+  go(b.getAttribute('data-go'));
+});
+$('dlgNext').addEventListener('click', nextLine);
+$('btnHint').addEventListener('click', function(){ say(hint()); });
+$('btnReset').addEventListener('click', function(){
+  if(confirm('从头再来？当前进度会清掉。')) reset();
+});
+
+$('mbox').addEventListener('click', function(e){
+  var t = e.target;
+  var pc = t.closest ? t.closest('.pc') : null;
+  if(pc){
+    var pid = pc.getAttribute('data-piece');
+    PSEL = (PSEL === pid) ? null : pid;
+    sfx('pick'); paintPuzzle();
+    return;
+  }
+  var pz = t.closest ? t.closest('.pz') : null;
+  if(pz){ placePiece(+pz.getAttribute('data-slot')); return; }
+
+  var b = t.closest ? t.closest('button') : null;
+  if(!b) return;
+  var ds = b.dataset;
+
+  if(ds.vat){
+    var k = ds.vat, dir = +ds.dir;
+    var nv = S.dye[k] + dir;
+    var max = S.herb[k] || 0;
+    if(nv < 0) nv = 0;
+    if(nv > max){ toast('手边没有更多了。'); sfx('no'); return; }
+    S.dye[k] = nv;
+    sfx('pick'); paintVat();
+    return;
+  }
+  if(b.id === 'vatDo'){ doDye(); return; }
+  if(b.id === 'vatClose'){ closeModal(); return; }
+
+  if(ds.lk){
+    var i = +ds.lk, d2 = +ds.dir;
+    LK[i] = (LK[i] + d2 + 10) % 10;
+    sfx('pick'); paintLock();
+    return;
+  }
+  if(b.id === 'lockOk'){ tryLock(); return; }
+  if(b.id === 'lockClose'){ closeModal(); return; }
+
+  if(ds.pedal){ pressPedal(ds.pedal); return; }
+  if(b.id === 'pclose'){ closeModal(); return; }
+
+  if(b.id === 'tapClose' || b.id === 'patClose' || b.id === 'pzClose'){ closeModal(); return; }
+  if(b.id === 'endClose'){ closeModal(); render(); return; }
+  if(ds.end){ pickEnd(ds.end); return; }
+});
+
+/* 调试钩子（不影响正常游玩） */
+window.__g = {
+  S:S, hot:hot, go:go,
+  lock:function(a,b,c){ LK = [a,b,c]; tryLock(); },
+  dye:function(b,y,r){ S.dye.b=b; S.dye.y=y; S.dye.r=r; doDye(); },
+  pedal:pressPedal,
+  piece:placePiece,
+  pick:function(p){ PSEL = p; paintPuzzle(); },
+  ending:endingUI
+};
+
+var resumed = rest();
+if(S.scene === 'attic' && !S.f.atticLit) S.scene = 'weave';
+document.querySelectorAll('.scene').forEach(function(el){
+  el.classList.toggle('on', el.id === 'sc-' + S.scene);
+});
+render();
+if(resumed) $('startBtn').textContent = '继续';
+
+$('startBtn').addEventListener('click', function(){
+  var c = ac();
+  if(c && c.state === 'suspended') c.resume();
+  $('intro').classList.add('hide');
+  if(!S.f.intro){
+    S.f.intro = true;
+    save();
+    say(['门轴响了一声，像有人替你应了一句。',
+         '织房还是她走那天的样子：<b>经线绷着，纬断了一根</b>。',
+         '堂屋的供桌上压着一张纸——<i>「纬断之处，花才开。」</i>']);
+  }
+});
+
+})();
+</script>
+</body>
+</html>
