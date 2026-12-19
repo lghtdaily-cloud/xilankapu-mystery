@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="花的疑案 · 白果花断纬 —— 玩法说明：如何用《酉州寻遗》小程序纹样卡解锁神话地图五区，解密西兰卡普传说的真相。">
+<title>玩法说明｜花的疑案 · 白果花断纬</title>
+<style>
+:root{
+  --ink:#12100D; --ink2:#1B1612; --ink3:#241D18;
+  --red:#A83A2C; --red2:#C8503C; --gold:#C2973E; --gold2:#E0C077;
+  --blue:#3A5F86; --paper:#F0E9DA; --paper2:#D8CDB9; --mute:#958A79;
+  --line:rgba(240,233,218,.14);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#1A1511 0%,#0D0B09 72%);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.8;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px calc(40px + env(safe-area-inset-bottom))}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.kick{font:10px/1.4 var(--mono);letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(25px,5vw,34px);letter-spacing:.04em;line-height:1.2}
+h1 em{font-style:normal;font-size:.5em;letter-spacing:.16em;color:var(--mute);margin-left:10px}
+.lead{margin:10px 0 0;font-size:13px;color:var(--paper2);line-height:1.9}
+h2{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.05em}
+h2::before{content:"";flex:none;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+p{margin:0 0 10px;font-size:13.5px;color:var(--paper2)}
+p b,li b{color:var(--paper);font-weight:700}
+a{color:var(--gold2)}
+.small{font-size:11.5px;color:var(--mute);line-height:1.75}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 4px}
+.fbox{border:1px solid var(--line);background:#15100C;padding:11px 12px}
+.fbox b{display:block;font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.04em;margin-bottom:3px}
+.fbox span{display:block;font-size:11.5px;line-height:1.7;color:var(--mute)}
+.farr{display:grid;place-items:center;color:var(--gold);font-size:18px}
+.regs{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}
+.reg{display:flex;gap:11px;align-items:center;border:1px solid var(--line);background:#15100C;padding:9px 11px}
+.reg img{flex:none;width:46px;height:62px;object-fit:cover;border:1px solid rgba(194,151,62,.4);background:#0C0907}
+.reg .no{flex:none;font:10px/1 var(--mono);letter-spacing:.08em;color:var(--gold2);border:1px solid rgba(194,151,62,.55);padding:4px 5px;align-self:flex-start;margin-top:2px}
+.reg .tx{min-width:0;flex:1}
+.reg .tx b{display:block;font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.04em;line-height:1.35}
+.reg .tx b i{font-style:normal;color:var(--gold2)}
+.reg .tx span{display:block;font-size:11.5px;color:var(--mute);line-height:1.6;margin-top:2px}
+.reg .tx span em{font-style:normal;color:var(--paper2)}
+ol,ul{margin:6px 0 12px;padding-left:20px}
+li{font-size:13px;color:var(--paper2);line-height:1.9;margin-bottom:4px}
+.note{border-left:2px solid var(--gold);background:rgba(194,151,62,.07);padding:10px 12px;margin:10px 0 14px;font-size:12.5px;line-height:1.85;color:var(--paper2)}
+.note b{color:var(--gold2)}
+code{font-family:var(--mono);font-size:.92em;background:#0F0C0A;border:1px solid var(--line);padding:1px 5px;color:var(--gold2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.three div{border:1px solid var(--line);background:#15100C;padding:10px 11px}
+.three b{display:block;font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.05em;margin-bottom:3px;color:var(--gold2)}
+.three span{display:block;font-size:11.5px;line-height:1.7;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.btns a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.08em;padding:12px 14px;border:1px solid var(--gold);background:var(--gold);color:var(--ink)}
+.btns a.ghost{background:transparent;color:var(--paper2);border-color:var(--line)}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.8;color:#6F6558}
+@media (max-width:560px){
+  .flow{grid-template-columns:1fr}
+  .farr{transform:rotate(90deg);padding:2px 0}
+  .three{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kick">YOUZHOU QUEST × XILANKAPU MYSTERY · 玩法说明</div>
+  <h1>花的疑案<em>白果花 · 断纬</em></h1>
+  <p class="lead">这是《酉州寻遗》的联动线上游戏：<b>在酉州寻遗小程序里每收集 1 枚纹样卡，就解锁这里神话地图的 1 个可探索区域；集齐全部 8 枚纹样，5 个区域全部开放。</b>在祖母的织房里，把断掉的那根纬补上，再回白果树下，解密西兰卡普传说的真相。</p>
+</header>
+
+<h2>一分钟看懂玩法</h2>
+<div class="flow">
+  <div class="fbox"><b>① 酉州寻遗 · 收纹样</b><span>按 01 书院 → 08 美食区走完 8 站，每站基础解密（或打卡）获得 1 枚纹样卡。</span></div>
+  <div class="farr">→</div>
+  <div class="fbox"><b>② 神话地图 · 解锁五区</b><span>纹样卡对应 5 个区域；解锁后在区域里点物件、找线索、配染、上机、补纬、织完白果花。</span></div>
+</div>
+<p class="small">地图顺序：<b>01 织房 → 02 堂屋 → 03 后院 → 04 阁楼 → 05 白果树下</b>。前 4 区是祖母的老屋与后院，第 5 区是神话终篇。</p>
+
+<h2>五区地图 ↔ 五枚酉州寻遗纹样卡</h2>
+<div class="regs">
+  <div class="reg"><img src="patterns/1-yangque.jpg" alt="阳雀花"><span class="no">01</span><div class="tx"><b>织房　<i>｜阳雀花</i></b><span><em>酉州寻遗 · 第 1 枚</em>　在 01 酉州书院 完成基础解密获得</span></div></div>
+  <div class="reg"><img src="patterns/2-wanzi.jpg" alt="万字流水纹"><span class="no">02</span><div class="tx"><b>堂屋　<i>｜万字流水纹</i></b><span><em>酉州寻遗 · 第 2 枚</em>　在 02 西兰卡普展销馆 完成基础解密获得</span></div></div>
+  <div class="reg"><img src="patterns/3-yanqiang.jpg" alt="岩墙花"><span class="no">03</span><div class="tx"><b>后院　<i>｜岩墙花</i></b><span><em>酉州寻遗 · 第 3 枚</em>　在 03 酉州古城南大门 打卡获得</span></div></div>
+  <div class="reg"><img src="patterns/4-sishibagou.jpg" alt="四十八勾纹"><span class="no">04</span><div class="tx"><b>阁楼　<i>｜四十八勾纹</i></b><span><em>酉州寻遗 · 第 4 枚</em>　在 04 酉州非遗馆 完成基础解密获得</span></div></div>
+  <div class="reg"><img src="patterns/5-hudiemudan.jpg" alt="蝴蝶牡丹花"><span class="no">05</span><div class="tx"><b>白果树下　<i>｜蝴蝶牡丹花</i></b><span><em>酉州寻遗 · 第 5 枚</em>　在 05 苗绣手工工作坊 完成基础解密获得</span></div></div>
+</div>
+<p class="small">注：第 6–8 枚（单八勾、家、板凳花）不单独对应区域；但只要在酉州寻遗集齐全部 8 枚，本游戏 5 个区域也会全部开放。</p>
+
+<h2>怎么把纹样带进来（解锁与同步）</h2>
+<ol>
+  <li><b>自动同步（推荐）</b>：在《酉州寻遗》小程序结尾页（纪念卡 / 奖励页）点「进入《花的疑案》在线游戏」，链接会自动带上你已收集的纹样，打开即可解锁对应区域。</li>
+  <li><b>手动同步</b>：在游戏里点右上角「地图」，在底部输入框填纹样编号（如 <code>1,2,3</code>）或纹样名（如「阳雀花」「四十八勾纹」），点「同步纹样」。</li>
+  <li><b>解锁规则</b>：每枚对应纹样解锁 1 区；集齐 8 枚解锁全部 5 区。未解锁的区域点开后会展示它对应的纹样卡与获取方式。</li>
+  <li><b>展演 / 调试</b>：在游戏网址后加 <code>?demo=1</code> 可临时开放全图；加 <code>?cards=1,2,3</code> 可直接带入对应编号的纹样；加 <code>?all=1</code> 开放全部 5 区。</li>
+</ol>
+<p class="small">进度与已同步纹样保存在本机浏览器；换手机、换浏览器或清除缓存后需要重新同步一次。</p>
+
+<h2>游戏内操作</h2>
+<ul>
+  <li><b>点物件</b>：画面里发光/可点的物件都能点，点开看线索或取走东西。</li>
+  <li><b>用道具</b>：先点下方「行囊」里的物件，再点场景里的目标物件，就是使用。</li>
+  <li><b>右上角</b>：「地图」随时查看五区解锁与五张纹样卡；「提示」给下一步方向；「重来」清空游戏进度（已同步的纹样会保留）。</li>
+  <li><b>自动存档</b>：每一步都会保存在本机，下次打开点「继续」接着玩。</li>
+</ul>
+
+<h2>通关流程（不剧透）</h2>
+<ol>
+  <li><b>一 · 寻线 / 染线</b>：在织房、堂屋、后院找到能点的东西——蜡烛、木桶与井水、香炉下的染方、蓝草 / 黄栀 / 红花，照方子配染，染出靛蓝线。</li>
+  <li><b>二 · 上机</b>：阁楼旧零件堆里找综片，把线装上腰机。</li>
+  <li><b>三 · 织花</b>：看西墙织锦四角的记号与点数，按次序踩四块踏板；打开堂屋木匣取纹样残片，回织房把「起花 · 走枝 · 填心 · 锁边 · 落款」五块按序拼上经线，穿梭补上断掉的那根纬。</li>
+  <li><b>四 · 花开 / 真相</b>：白果花在经线上开了。去地图 05 区「白果树下」，点树下旧织机，听三种说法：史学解、文献解、记忆解。</li>
+</ol>
+
+<h2>解密「西兰卡普传说的真相」</h2>
+<div class="three">
+  <div><b>史学解</b><span>它是被档案和命名造出来的。</span></div>
+  <div><b>文献解</b><span>它本来就没有「原版」。</span></div>
+  <div><b>记忆解</b><span>它没失传，只是换了个地方待着。</span></div>
+</div>
+<p>把三解与《酉州寻遗》隐藏点位 <b>00 号公交站台</b> 的四段学术彩蛋（西兰卡普是什么 / 如何成为非遗 / 西兰之死传说的真相 / 重纹样还是重技艺）合起来看，就是本作的答案：<b>六县六种异文并列，不判唯一起源地；传说从嘴上搬到了手上，活在织序、手感与地方记忆里。</b></p>
+
+<div class="btns">
+  <a href="./">进入游戏 · 白果花断纬 →</a>
+  <a class="ghost" href="https://lghtdaily-cloud.github.io/kuaiqiao-youzhou/" target="_blank" rel="noopener">打开酉州寻遗 H5 ↗</a>
+</div>
+
+<footer>
+  花的疑案 · 白果花断纬 ｜ 西兰卡普神话改编在线点击解谜 ｜ 与《酉州寻遗》小程序纹样卡联动<br>
+  纹样照片：西兰卡普纹样星图 / 酉阳展厅现场 / 锦绣西南平台 · 本作非商业教学展演作品，异文并列，不判唯一起源地。
+</footer>
+
+</div>
+</body>
+</html>
