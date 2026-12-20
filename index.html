@@ -2134,7 +2134,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start}
     <div class="mapfoot">
       <div class="mfin"><input id="cardInput" type="text" autocomplete="off" placeholder="纹样编号 如 1,2,3"><button id="cardSync" type="button">同步纹样</button></div>
       <a class="mguide alt" href="玩法说明.html" target="_blank" rel="noopener">玩法说明 ↗</a>
-      <p class="maphelp">本游戏与《酉州寻遗》小程序纹样卡联动：<b>在小程序每收集 1 枚纹样，就解锁这里地图的一个区域</b>；集齐 8 枚，5 区全部开放。从《酉州寻遗》结尾点进本游戏时，已收集的纹样会自动带过来；也可以在上面输入纹样编号（如 <b>1,2,3</b> 或「阳雀花」）手动同步。展演调试可在网址后加 <b>?demo=1</b> 全图开放。</p>
+      <p class="maphelp">本游戏与《酉州寻遗》小程序纹样卡联动：<b>在小程序每收集 1 枚纹样，就解锁这里地图的一个区域</b>；集齐 11 枚，5 区全部开放。从《酉州寻遗》结尾点进本游戏时，已收集的纹样会自动带过来；也可以在上面输入纹样编号（如 <b>5,10,8</b> 或「阳雀花」）手动同步。展演调试可在网址后加 <b>?demo=1</b> 全图开放。</p>
     </div>
   </div>
 </div>
@@ -2248,15 +2248,15 @@ var ICONS = {
 
 var REGIONS = [
 
-  { id:'weave', no:'01', name:'织房', sub:'一纬断处，白果花开', card:1, img:'patterns/1-yangque.jpg' },
+  { id:'weave', no:'01', name:'织房', sub:'一纬断处，白果花开', card:5, img:'patterns/5-danbagou.jpg' },
 
-  { id:'hall',  no:'02', name:'堂屋', sub:'供桌、香炉与旧木匣', card:2, img:'patterns/2-wanzi.jpg' },
+  { id:'hall',  no:'02', name:'堂屋', sub:'供桌、香炉与旧木匣', card:10, img:'patterns/10-sishibagou.jpg' },
 
-  { id:'yard',  no:'03', name:'后院', sub:'井台、染缸与柴垛', card:3, img:'patterns/3-yanqiang.jpg' },
+  { id:'yard',  no:'03', name:'后院', sub:'井台、染缸与柴垛', card:8, img:'patterns/8-hudiemudan.jpg' },
 
-  { id:'attic', no:'04', name:'阁楼', sub:'旧零件与老织谱', card:4, img:'patterns/4-sishibagou.jpg' },
+  { id:'attic', no:'04', name:'阁楼', sub:'旧零件与老织谱', card:6, img:'patterns/6-jia.jpg' },
 
-  { id:'myth',  no:'05', name:'白果树下', sub:'西兰化雀 · 传说的真相', card:5, img:'patterns/5-hudiemudan.jpg' }
+  { id:'myth',  no:'05', name:'白果树下', sub:'西兰化雀 · 传说的真相', card:11, img:'patterns/11-yangque.jpg' }
 
 ];
 
@@ -2264,49 +2264,34 @@ var REGIONS = [
 
 var PCARDS = {
 
-  1:{ no:'01', name:'阳雀花', level:'进阶级', img:'patterns/1-yangque.jpg',
+  5:{ no:'05', name:'单八勾', level:'基础级', img:'patterns/5-danbagou.jpg',
+    mean:'单八勾是西兰卡普纹样的基础，衍生出双八勾、二十四勾、四十八勾。八勾即八个成对勾纹，看摆手舞时手往下勾、脚往上勾，恰与它的起落相合。',
+    dance:'摆手堂的舞步与织机上的勾纹，是艺术与生活的同一条线索。',
+    note:'一勾为「巴沟」，学界对勾形来源有蛙纹、钩藤等不同说法。' },
 
-    mean:'阳雀即布谷鸟，是土家人的报春鸟。花朵与阳雀纹常合织为阳雀花；传说西兰化作阳雀栖于白果树，留下这枚纹样。',
-
-    dance:'书院读《酉州府志》识女英雄白再香，阳雀花也寄托着对才华横溢女子的纪念。',
-
-    note:'把鸟与花织在一起，是土家人记住来处的方式。' },
-
-  2:{ no:'02', name:'万字流水纹', level:'基础级', img:'patterns/2-wanzi.jpg',
-
-    mean:'万字流水纹以卍字四向续接成水纹，符号源流悠长。西兰卡普沿酉水河流域分布，技艺与纹样在代际传承中绵延不尽。',
-
-    dance:'展销馆看被面与文创：一道万字纹，把酉水流域的故事织进日常。',
-
-    note:'卍字纹自汉地工艺传入，土家织女将其化作流水般的连续骨架。' },
-
-  3:{ no:'03', name:'岩墙花', level:'基础级', img:'patterns/3-yanqiang.jpg',
-
-    mean:'岩墙花写山民以乱石垒屋基、围田坎、砌城墙。南大门复建的门楼一石一墙，纹样把墙石的嵌叠织进被面。',
-
-    dance:'南大门看门楼与铜雕，岩墙花正是古城营造与山地劳作的互证。',
-
-    note:'以石垒墙、以墙护家，是武陵山民居最朴素的营造智慧。' },
-
-  4:{ no:'04', name:'四十八勾纹', level:'典藏级', img:'patterns/4-sishibagou.jpg',
-
-    mean:'四十八勾以小勾为单元层层外扩，菱形与勾角不断变形：蝴蝶牡丹花的枝蔓、梅花纹的金连钩，都可见单八勾的元素变体。',
-
-    dance:'非遗馆对照绣片找小勾：从单八勾到四十八勾，是一整部纹样谱系。',
-
+  10:{ no:'10', name:'四十八勾纹', level:'进阶级', img:'patterns/10-sishibagou.jpg',
+    mean:'四十八勾以小勾为单元层层外扩，菱形与勾角不断变形：蝴蝶牡丹的枝蔓、梅花纹的金连钩，都可见单八勾的元素变体。',
+    dance:'展销馆看被面与文创：从单八勾到四十八勾，是一整部纹样谱系。',
     note:'寓意有钩藤、蛙纹、太阳诸说；本卡只讲形的延续，不下定论。' },
 
-  5:{ no:'05', name:'蝴蝶牡丹花', level:'进阶级', img:'patterns/5-hudiemudan.jpg',
+  8:{ no:'08', name:'蝴蝶牡丹融合纹', level:'进阶级', img:'patterns/8-hudiemudan.jpg',
+    mean:'蝴蝶妈妈源自苗族古歌，牡丹自汉地传来，二者在西兰卡普中相遇，是土家、苗、汉文化融合的象征。',
+    dance:'苗绣文创店看新形式：牡丹在绣片里换了针法，蝴蝶妈妈仍在。',
+    note:'其基础图形仍来自单八勾的典型骨架。' },
 
-    mean:'蝴蝶妈妈源自苗族古歌，牡丹自汉地传来，二者在西兰卡普中相遇，是土家与苗文化融合同根同源的象征。',
+  6:{ no:'06', name:'家', level:'典藏级', img:'patterns/6-jia.jpg',
+    mean:'「家」纹样出自酉阳市级西兰卡普传承人左老师的绣片，象征五十六个民族像石榴籽紧紧相抱，和而不同、同为一家。',
+    dance:'壁画区看民族融合的时间轴，家纹把共同繁荣织成一幅图案。',
+    note:'卡面为西兰卡普织物实拍。' },
 
-    dance:'苗绣文创馆看新形式：牡丹在绣片里换了针法，蝴蝶妈妈仍在。',
-
-    note:'其基础图形仍来自单八勾的典型骨架。' }
+  11:{ no:'11', name:'阳雀花', level:'进阶级', img:'patterns/11-yangque.jpg',
+    mean:'阳雀即布谷鸟，是土家人的报春鸟。花朵与阳雀纹常合织为阳雀花；传说西兰化作阳雀栖于白果树，留下这枚纹样。',
+    dance:'书院读完地方故事，再看阳雀花：传说里的报春鸟，就织在花枝间。',
+    note:'把鸟与花织在一起，是土家人记住来处的方式。' }
 
 };
 
-var CARD_NAMES = {'阳雀花':1,'万字流水纹':2,'万字纹':2,'岩墙花':3,'四十八勾纹':4,'四十八勾':4,'蝴蝶牡丹花':5,'蝴蝶牡丹':5,'单八勾':6,'家':7,'板凳花':8};
+var CARD_NAMES = {'甲胄纹':1,'丹砂纹':2,'傩面纹':3,'五谷纹':4,'单八勾':5,'家':6,'凤凰纹':7,'蝴蝶牡丹融合纹':8,'织机纹':9,'四十八勾纹':10,'阳雀花':11};
 
 var CARD_SRC = '纹样照片：西兰卡普纹样星图 / 酉阳展厅现场 / 锦绣西南平台 · 来源同《酉州寻遗》纹样卡';
 
@@ -2316,7 +2301,7 @@ var PCARD_FROM = null;
 
 function regionOf(id){ for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].id===id) return REGIONS[i]; } return null; }
 
-function cardHave(no){ return S.demo === true || (S.cards||[]).length >= 8 || (S.cards||[]).indexOf(no) >= 0; }
+function cardHave(no){ return S.demo === true || (S.cards||[]).length >= 11 || (S.cards||[]).indexOf(no) >= 0; }
 
 function regionAllowed(id){ if(S.demo === true) return true; var rg = regionOf(id); if(!rg) return true; return cardHave(rg.card); }
 
@@ -2330,7 +2315,7 @@ function parseCardTokens(str){
 
     if(!t) return;
 
-    if(/^[0-9]+$/.test(t)){ var n = +t; if(n >= 1 && n <= 8 && out.indexOf(n) < 0) out.push(n); return; }
+    if(/^[0-9]+$/.test(t)){ var n = +t; if(n >= 1 && n <= 11 && out.indexOf(n) < 0) out.push(n); return; }
 
     if(CARD_NAMES[t] != null){ if(out.indexOf(CARD_NAMES[t]) < 0) out.push(CARD_NAMES[t]); return; }
 
@@ -2348,7 +2333,7 @@ function unlockCards(list){
 
   var added = [];
 
-  (list || []).forEach(function(n){ n = +n; if(n >= 1 && n <= 8 && S.cards.indexOf(n) < 0){ S.cards.push(n); added.push(n); } });
+  (list || []).forEach(function(n){ n = +n; if(n >= 1 && n <= 11 && S.cards.indexOf(n) < 0){ S.cards.push(n); added.push(n); } });
 
   if(added.length) save();
 
@@ -2382,7 +2367,7 @@ function mapUI(focus){
 
   $('mapGrid').innerHTML = html;
 
-  $('mapBar').innerHTML = '<span>已开放 <b>' + open + ' / 5</b> 区</span><span>已同步《酉州寻遗》纹样 <b>' + ((S.cards||[]).length) + ' / 8</b> 枚</span>' + (S.demo ? '<span><b>展演模式 · 全图开放</b></span>' : '');
+  $('mapBar').innerHTML = '<span>已开放 <b>' + open + ' / 5</b> 区</span><span>已同步《酉州寻遗》纹样 <b>' + ((S.cards||[]).length) + ' / 11</b> 枚</span>' + (S.demo ? '<span><b>展演模式 · 全图开放</b></span>' : '');
 
   el.classList.add('show');
 
@@ -2614,7 +2599,7 @@ function rest(){
 
     S.notes = o.notes || [];
 
-    S.cards = Array.isArray(o.cards) ? o.cards.filter(function(n){ return n >= 1 && n <= 8; }) : [];
+    S.cards = Array.isArray(o.cards) ? o.cards.filter(function(n){ return n >= 1 && n <= 11; }) : [];
 
     S.demo = !!o.demo;
 
@@ -2808,7 +2793,7 @@ function renderExits(){
 
 function goalText(){
 
-  if(!regionAllowed(S.scene)) return '地图还没解锁：到《酉州寻遗》小程序收集纹样卡，每枚解锁一区；集齐 8 枚解锁全部 5 区。';
+  if(!regionAllowed(S.scene)) return '地图还没解锁：到《酉州寻遗》小程序收集纹样卡，每枚解锁一区；集齐 11 枚解锁全部 5 区。';
 
   if(S.scene === 'myth') return S.f.woven ? (S.f.ending ? '三种说法都听过了。可以点右上角「地图」去别的区域，或「重来」再走一遍。' : '点树下的旧织机，听三种说法。白果树与石碑上，还有传说的来处。') : '这里是神话终篇。先回织房把白果花织完，再来点树下的旧织机。';
 
@@ -4402,7 +4387,7 @@ if(S.scene === 'attic' && !S.f.atticLit) S.scene = 'weave';
 
     if(q.demo === '1' || q.demo === 'true'){ S.demo = true; changed = true; }
 
-    if(q.all === '1' || q.all === 'true'){ for(var n = 1; n <= 8; n++){ if((S.cards||[]).indexOf(n) < 0){ S.cards.push(n); added.push(n); } } changed = true; }
+    if(q.all === '1' || q.all === 'true'){ for(var n = 1; n <= 11; n++){ if((S.cards||[]).indexOf(n) < 0){ S.cards.push(n); added.push(n); } } changed = true; }
 
     if(q.cards){ added = added.concat(unlockCards(parseCardTokens(q.cards))); changed = true; }
 
